@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinQuest — Parayı Öğren, Geleceğini Kur</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mint:#00D4AA;--mint-dark:#00A889;--gold:#FFB800;--coral:#FF6B6B;
+    --indigo:#5C6BC0;--navy:#1A2340;--dark:#0D1B2A;--mid:#2E3D5A;
+    --border:rgba(255,255,255,0.12);--card-bg:rgba(255,255,255,0.06);
+    --card-border:rgba(255,255,255,0.1);
+    --radius:16px;--radius-lg:24px;--radius-xl:32px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Space Grotesk',sans-serif;background:var(--dark);color:#fff;min-height:100vh;overflow-x:hidden;}
+  h1,h2,h3,h4{font-family:'Nunito',sans-serif;}
+
+  .bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+  .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.18;animation:drift 18s ease-in-out infinite;}
+  .orb1{width:500px;height:500px;background:var(--mint);top:-100px;left:-100px;}
+  .orb2{width:400px;height:400px;background:var(--gold);bottom:-80px;right:-80px;animation-delay:-6s;}
+  .orb3{width:350px;height:350px;background:var(--indigo);top:40%;left:60%;animation-delay:-12s;}
+  @keyframes drift{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(30px,-30px) scale(1.05);}66%{transform:translate(-20px,20px) scale(0.95);}}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(13,27,42,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+  .logo{font-family:'Nunito',sans-serif;font-weight:900;font-size:26px;background:linear-gradient(135deg,var(--mint),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.5px;}
+  .logo span{-webkit-text-fill-color:#fff;}
+  .nav-links{display:flex;gap:8px;}
+  .nav-links button{background:none;border:none;color:rgba(255,255,255,0.7);font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;padding:8px 16px;border-radius:100px;cursor:pointer;transition:all 0.2s;}
+  .nav-links button:hover,.nav-links button.active{background:rgba(255,255,255,0.1);color:#fff;}
+  .nav-cta{background:linear-gradient(135deg,var(--mint),#00B894)!important;color:var(--dark)!important;font-weight:700!important;}
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,212,170,0.3);}
+
+  section{position:relative;z-index:1;}
+
+  #hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 40px 80px;text-align:center;}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,170,0.15);border:1px solid rgba(0,212,170,0.3);color:var(--mint);padding:6px 16px;border-radius:100px;font-size:13px;font-weight:600;margin-bottom:32px;animation:fadeUp 0.6s ease both;}
+  .hero-dot{width:8px;height:8px;background:var(--mint);border-radius:50%;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.3);}}
+  .hero-title{font-size:clamp(44px,7vw,84px);font-weight:900;line-height:1.05;letter-spacing:-2px;margin-bottom:24px;animation:fadeUp 0.6s ease 0.1s both;}
+  .hero-title .accent{background:linear-gradient(135deg,var(--mint),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero-sub{font-size:19px;color:rgba(255,255,255,0.65);max-width:560px;line-height:1.7;margin-bottom:48px;animation:fadeUp 0.6s ease 0.2s both;}
+  .hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.6s ease 0.3s both;margin-bottom:64px;}
+  .btn-primary{background:linear-gradient(135deg,var(--mint),#00B894);color:var(--dark);font-family:'Nunito',sans-serif;font-weight:800;font-size:16px;padding:16px 36px;border:none;border-radius:100px;cursor:pointer;transition:all 0.25s;box-shadow:0 8px 30px rgba(0,212,170,0.3);}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,212,170,0.4);}
+  .btn-secondary{background:rgba(255,255,255,0.08);color:#fff;font-family:'Nunito',sans-serif;font-weight:700;font-size:16px;padding:16px 36px;border:1px solid rgba(255,255,255,0.2);border-radius:100px;cursor:pointer;transition:all 0.25s;}
+  .btn-secondary:hover{background:rgba(255,255,255,0.15);}
+  .hero-stats{display:flex;gap:48px;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.6s ease 0.4s both;}
+  .stat-item{text-align:center;}
+  .stat-num{font-family:'Nunito',sans-serif;font-weight:900;font-size:36px;}
+  .stat-num.mint{color:var(--mint);}.stat-num.gold{color:var(--gold);}.stat-num.coral{color:var(--coral);}
+  .stat-label{font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+  #levels{padding:80px 40px;}
+  .section-header{text-align:center;margin-bottom:48px;}
+  .section-label{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mint);margin-bottom:12px;}
+  .section-title{font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-1px;}
+  .section-sub{font-size:17px;color:rgba(255,255,255,0.55);margin-top:12px;}
+  .level-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:900px;margin:0 auto;}
+  .level-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-lg);padding:36px 32px;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;}
+  .level-card:hover{transform:translateY(-6px);border-color:var(--mint);box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+  .level-card.selected{border-color:var(--mint);background:rgba(0,212,170,0.08);}
+  .level-emoji{font-size:48px;margin-bottom:20px;}
+  .level-name{font-size:22px;font-weight:800;margin-bottom:8px;}
+  .level-grade{font-size:13px;color:var(--mint);font-weight:600;margin-bottom:16px;}
+  .level-desc{font-size:15px;color:rgba(255,255,255,0.6);line-height:1.6;}
+  .level-topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+  .topic-pill{background:rgba(255,255,255,0.08);border-radius:100px;font-size:12px;font-weight:600;padding:5px 12px;color:rgba(255,255,255,0.7);}
+
+  /* OYUNLAR HUB */
+  #games-hub{padding:80px 40px;}
+  .games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:1100px;margin:0 auto;}
+  .game-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-lg);padding:32px 28px;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;}
+  .game-card:hover{transform:translateY(-8px);box-shadow:0 24px 64px rgba(0,0,0,0.5);}
+  .game-card.mint-t{border-color:rgba(0,212,170,0.3);}
+  .game-card.gold-t{border-color:rgba(255,184,0,0.3);}
+  .game-card.coral-t{border-color:rgba(255,107,107,0.3);}
+  .game-card.indigo-t{border-color:rgba(92,107,192,0.3);}
+  .game-glow{position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;filter:blur(40px);opacity:0.3;}
+  .mint-t .game-glow{background:var(--mint);}
+  .gold-t .game-glow{background:var(--gold);}
+  .coral-t .game-glow{background:var(--coral);}
+  .indigo-t .game-glow{background:var(--indigo);}
+  .game-icon{font-size:52px;margin-bottom:20px;}
+  .game-name{font-size:20px;font-weight:800;margin-bottom:8px;}
+  .game-desc{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:20px;}
+  .game-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+  .game-tag{font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;}
+  .mint-t .game-tag{background:rgba(0,212,170,0.15);color:var(--mint);}
+  .gold-t .game-tag{background:rgba(255,184,0,0.15);color:var(--gold);}
+  .coral-t .game-tag{background:rgba(255,107,107,0.15);color:var(--coral);}
+  .indigo-t .game-tag{background:rgba(92,107,192,0.2);color:#9FA8DA;}
+  .play-btn{width:100%;padding:13px;border:none;border-radius:100px;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer;transition:all 0.2s;}
+  .mint-t .play-btn{background:linear-gradient(135deg,var(--mint),#00B894);color:var(--dark);}
+  .gold-t .play-btn{background:linear-gradient(135deg,var(--gold),#E6A200);color:var(--dark);}
+  .coral-t .play-btn{background:linear-gradient(135deg,var(--coral),#E05555);color:#fff;}
+  .indigo-t .play-btn{background:linear-gradient(135deg,var(--indigo),#7986CB);color:#fff;}
+  .play-btn:hover{transform:scale(1.03);}
+
+  /* OYUN MODALİ */
+  .gmo{position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.25s;backdrop-filter:blur(12px);}
+  .gmo.open{opacity:1;pointer-events:all;}
+  .gm{background:var(--navy);border:1px solid var(--card-border);border-radius:var(--radius-xl);max-width:580px;width:100%;max-height:90vh;overflow-y:auto;transform:scale(0.92);transition:transform 0.25s;}
+  .gmo.open .gm{transform:scale(1);}
+  .gmh{padding:24px 28px 18px;border-bottom:1px solid var(--card-border);display:flex;align-items:center;justify-content:space-between;}
+  .gmt{font-size:20px;font-weight:900;}
+  .xbtn{background:rgba(255,255,255,0.1);border:none;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px;transition:all 0.2s;}
+  .xbtn:hover{background:rgba(255,255,255,0.2);}
+  .gmb{padding:22px 28px 28px;}
+
+  /* OYUN 1 */
+  .mg-stock-box{background:rgba(255,255,255,0.05);border:1px solid var(--card-border);border-radius:var(--radius);padding:20px;margin-bottom:20px;text-align:center;}
+  .mg-company{font-size:22px;font-weight:900;margin-bottom:4px;}
+  .mg-info{font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:14px;}
+  .mg-price{font-size:36px;font-weight:900;color:var(--mint);}
+  .mg-scorebar{display:flex;justify-content:space-around;background:rgba(255,255,255,0.04);border-radius:12px;padding:12px;margin-bottom:16px;}
+  .mg-si{text-align:center;}
+  .mg-sn{font-size:24px;font-weight:900;}
+  .mg-sl{font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px;}
+  .mg-res{padding:14px;border-radius:12px;margin-bottom:14px;text-align:center;font-size:17px;font-weight:700;display:none;}
+  .mg-res.ok{background:rgba(0,212,170,0.15);border:1px solid rgba(0,212,170,0.3);color:var(--mint);}
+  .mg-res.no{background:rgba(255,107,107,0.15);border:1px solid rgba(255,107,107,0.3);color:var(--coral);}
+  .pred-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+  .pbtn{padding:16px;border:none;border-radius:var(--radius);font-family:'Nunito',sans-serif;font-weight:800;font-size:18px;cursor:pointer;transition:all 0.2s;}
+  .pbtn-up{background:rgba(0,212,170,0.15);border:2px solid rgba(0,212,170,0.4);color:var(--mint);}
+  .pbtn-dn{background:rgba(255,107,107,0.15);border:2px solid rgba(255,107,107,0.4);color:var(--coral);}
+  .pbtn:hover{transform:scale(1.04);}
+
+  /* OYUN 2 */
+  .quiz-q{font-size:17px;font-weight:700;line-height:1.5;margin-bottom:20px;padding:18px;background:rgba(255,255,255,0.05);border-radius:var(--radius);border-left:4px solid var(--gold);}
+  .quiz-opts{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+  .qopt{background:rgba(255,255,255,0.06);border:1px solid var(--card-border);border-radius:12px;padding:13px 16px;cursor:pointer;font-size:14px;font-weight:500;transition:all 0.2s;text-align:left;}
+  .qopt:hover{background:rgba(255,255,255,0.12);}
+  .qopt.correct{background:rgba(0,212,170,0.2);border-color:rgba(0,212,170,0.5);color:var(--mint);}
+  .qopt.wrong{background:rgba(255,107,107,0.2);border-color:rgba(255,107,107,0.5);color:var(--coral);}
+  .qopt.disabled{pointer-events:none;}
+  .quiz-prog{display:flex;gap:5px;margin-bottom:16px;}
+  .qd{height:5px;flex:1;border-radius:100px;background:rgba(255,255,255,0.1);}
+  .qd.done{background:var(--gold);}.qd.cur{background:rgba(255,184,0,0.5);}
+  .quiz-fb{padding:12px 16px;border-radius:12px;font-size:14px;line-height:1.6;display:none;}
+  .quiz-fb.show{display:block;}
+  .quiz-fb.good{background:rgba(0,212,170,0.1);border:1px solid rgba(0,212,170,0.2);}
+  .quiz-fb.bad{background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.2);}
+  .qnext{width:100%;padding:13px;border:none;border-radius:100px;background:linear-gradient(135deg,var(--gold),#E6A200);color:var(--dark);font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px;display:none;}
+
+  /* OYUN 3 */
+  .bd-story{font-size:15px;line-height:1.7;color:rgba(255,255,255,0.8);margin-bottom:12px;}
+  .bd-money{font-size:30px;font-weight:900;color:var(--mint);text-align:center;margin-bottom:18px;}
+  .bd-items{display:flex;flex-direction:column;gap:9px;}
+  .bd-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.05);border:1px solid var(--card-border);border-radius:12px;padding:11px 14px;}
+  .bd-icon{font-size:22px;flex-shrink:0;}
+  .bd-info{flex:1;}
+  .bd-name{font-size:13px;font-weight:600;}
+  .bd-cost{font-size:12px;color:rgba(255,255,255,0.4);}
+  .bd-tog{width:42px;height:22px;border-radius:100px;border:none;cursor:pointer;transition:all 0.2s;flex-shrink:0;font-size:13px;}
+  .bd-tog.on{background:var(--mint);color:var(--dark);}
+  .bd-tog.off{background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.4);}
+  .bd-rem{display:flex;justify-content:space-between;align-items:center;padding:14px;background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.2);border-radius:var(--radius);margin-top:14px;}
+  .bd-rem-v{font-size:22px;font-weight:900;}
+  .bd-rem-v.good{color:var(--mint);}.bd-rem-v.warn{color:var(--gold);}.bd-rem-v.bad{color:var(--coral);}
+  .bd-sub{width:100%;padding:13px;border:none;border-radius:100px;background:linear-gradient(135deg,var(--coral),#E05555);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px;}
+
+  /* OYUN 4 */
+  .race-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
+  .race-card{background:rgba(255,255,255,0.05);border:1px solid var(--card-border);border-radius:var(--radius);padding:18px;text-align:center;cursor:pointer;transition:all 0.2s;}
+  .race-card:hover{border-color:rgba(92,107,192,0.5);background:rgba(92,107,192,0.1);}
+  .race-card.sel{border-color:var(--indigo);background:rgba(92,107,192,0.15);}
+  .race-icon{font-size:34px;margin-bottom:8px;}
+  .race-name{font-size:14px;font-weight:700;margin-bottom:2px;}
+  .race-type{font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:10px;}
+  .race-ret{font-size:22px;font-weight:900;}
+  .race-timer{text-align:center;font-size:52px;font-weight:900;color:var(--indigo);margin:16px 0;}
+  .race-go{width:100%;padding:13px;border:none;border-radius:100px;background:linear-gradient(135deg,var(--indigo),#7986CB);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer;transition:all 0.2s;}
+  .race-go:hover{transform:scale(1.02);}
+
+  /* PORTFÖY */
+  #app{padding:80px 40px;display:none;}
+  #app.visible{display:block;}
+  .app-inner{max-width:1100px;margin:0 auto;}
+  .app-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px;}
+  .app-title{font-size:28px;font-weight:800;}
+  .xp-bar-wrap{display:flex;align-items:center;gap:12px;}
+  .xp-label{font-size:13px;color:rgba(255,255,255,0.6);}
+  .xp-track{width:160px;height:8px;background:rgba(255,255,255,0.1);border-radius:100px;overflow:hidden;}
+  .xp-fill{height:100%;background:linear-gradient(90deg,var(--mint),var(--gold));border-radius:100px;transition:width 0.5s;}
+  .xp-num{font-size:13px;font-weight:700;color:var(--gold);}
+  .portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px;}
+  .port-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);padding:24px 20px;}
+  .port-label{font-size:12px;color:rgba(255,255,255,0.5);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+  .port-value{font-family:'Nunito',sans-serif;font-size:28px;font-weight:900;}
+  .port-change{font-size:13px;margin-top:6px;font-weight:600;}
+  .pos{color:#00D4AA;}.neg{color:var(--coral);}
+  .main-cols{display:grid;grid-template-columns:1fr 380px;gap:24px;}
+  @media(max-width:900px){.main-cols{grid-template-columns:1fr;}}
+  .panel{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-lg);overflow:hidden;}
+  .panel-header{padding:20px 24px;border-bottom:1px solid var(--card-border);display:flex;align-items:center;justify-content:space-between;}
+  .panel-title{font-size:16px;font-weight:700;}
+  .stock-row{display:flex;align-items:center;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,0.05);cursor:pointer;transition:background 0.2s;gap:12px;}
+  .stock-row:last-child{border-bottom:none;}
+  .stock-row:hover{background:rgba(255,255,255,0.04);}
+  .stock-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+  .stock-info{flex:1;}
+  .stock-name{font-size:14px;font-weight:600;}
+  .stock-ticker{font-size:12px;color:rgba(255,255,255,0.45);}
+  .stock-price-wrap{text-align:right;}
+  .stock-price{font-size:15px;font-weight:700;}
+  .stock-change{font-size:12px;font-weight:600;}
+  .buy-btn{background:linear-gradient(135deg,var(--mint),#00B894);color:var(--dark);border:none;font-weight:700;font-size:12px;padding:6px 14px;border-radius:100px;cursor:pointer;transition:all 0.2s;flex-shrink:0;}
+  .buy-btn:hover{transform:scale(1.05);}
+  .chart-area{padding:24px;}
+  canvas#portfolioChart{width:100%!important;}
+  .achievement-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:12px;padding:20px 24px;}
+  .badge{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:transform 0.2s;}
+  .badge:hover{transform:scale(1.1);}
+  .badge-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;}
+  .badge-icon.earned{background:linear-gradient(135deg,rgba(0,212,170,0.2),rgba(255,184,0,0.2));border:2px solid rgba(0,212,170,0.4);}
+  .badge-icon.locked{background:rgba(255,255,255,0.05);border:2px solid rgba(255,255,255,0.1);filter:grayscale(1) opacity(0.4);}
+  .badge-label{font-size:10px;color:rgba(255,255,255,0.5);text-align:center;font-weight:600;}
+  .chat-wrap{display:flex;flex-direction:column;height:520px;}
+  .chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;}
+  .chat-messages::-webkit-scrollbar{width:4px;}
+  .chat-messages::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:100px;}
+  .msg{display:flex;gap:10px;max-width:90%;}
+  .msg.user{flex-direction:row-reverse;align-self:flex-end;}
+  .msg-avatar{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;}
+  .msg-avatar.bot{background:linear-gradient(135deg,var(--mint),#00B894);}
+  .msg-avatar.user-av{background:linear-gradient(135deg,var(--indigo),#7986CB);}
+  .msg-bubble{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.6;color:rgba(255,255,255,0.9);}
+  .msg.user .msg-bubble{background:rgba(0,212,170,0.15);border-color:rgba(0,212,170,0.2);}
+  .msg-typing{display:flex;gap:4px;align-items:center;padding:12px 14px;}
+  .msg-typing span{width:6px;height:6px;background:var(--mint);border-radius:50%;animation:typing 1s infinite;}
+  .msg-typing span:nth-child(2){animation-delay:0.15s;}
+  .msg-typing span:nth-child(3){animation-delay:0.3s;}
+  @keyframes typing{0%,80%,100%{transform:translateY(0);}40%{transform:translateY(-6px);}}
+  .chat-footer{padding:12px 16px;border-top:1px solid var(--card-border);display:flex;gap:10px;}
+  .chat-input{flex:1;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:100px;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:14px;padding:10px 18px;outline:none;transition:border 0.2s;}
+  .chat-input::placeholder{color:rgba(255,255,255,0.35);}
+  .chat-input:focus{border-color:var(--mint);}
+  .chat-send{width:40px;height:40px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--mint),#00B894);color:var(--dark);font-size:16px;cursor:pointer;transition:all 0.2s;flex-shrink:0;}
+  .chat-send:hover{transform:scale(1.1);}
+  .quick-chips{padding:0 16px 10px;display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{background:rgba(0,212,170,0.1);border:1px solid rgba(0,212,170,0.25);color:var(--mint);font-size:12px;font-weight:600;padding:5px 12px;border-radius:100px;cursor:pointer;transition:all 0.2s;}
+  .chip:hover{background:rgba(0,212,170,0.2);}
+  .holding-row{display:flex;align-items:center;padding:14px 24px;gap:12px;border-bottom:1px solid rgba(255,255,255,0.05);}
+  .holding-row:last-child{border-bottom:none;}
+  .holding-info{flex:1;}
+  .holding-name{font-size:14px;font-weight:600;}
+  .holding-shares{font-size:12px;color:rgba(255,255,255,0.45);}
+  .holding-val{text-align:right;}
+  .holding-price{font-size:14px;font-weight:700;}
+
+  #lessons{padding:80px 40px;}
+  .lessons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;max-width:1100px;margin:0 auto;}
+  .lesson-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-lg);padding:28px 24px;cursor:pointer;transition:all 0.3s;}
+  .lesson-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.4);}
+  .lesson-xp{font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;margin-bottom:16px;display:inline-block;}
+  .lesson-xp.mint{background:rgba(0,212,170,0.15);color:var(--mint);}
+  .lesson-xp.gold{background:rgba(255,184,0,0.15);color:var(--gold);}
+  .lesson-xp.coral{background:rgba(255,107,107,0.15);color:var(--coral);}
+  .lesson-xp.indigo{background:rgba(92,107,192,0.2);color:#9FA8DA;}
+  .lesson-emoji{font-size:36px;margin-bottom:14px;}
+  .lesson-title{font-size:18px;font-weight:800;margin-bottom:8px;}
+  .lesson-desc{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.6;}
+  .lesson-progress{margin-top:20px;}
+  .lesson-prog-label{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:6px;}
+  .prog-track{height:4px;background:rgba(255,255,255,0.1);border-radius:100px;overflow:hidden;}
+  .prog-fill{height:100%;border-radius:100px;}
+  .prog-fill.mint{background:var(--mint);}.prog-fill.gold{background:var(--gold);}.prog-fill.coral{background:var(--coral);}.prog-fill.indigo{background:var(--indigo);}
+
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.25s;backdrop-filter:blur(8px);}
+  .modal-overlay.open{opacity:1;pointer-events:all;}
+  .modal{background:var(--navy);border:1px solid var(--card-border);border-radius:var(--radius-xl);padding:36px;max-width:440px;width:100%;transform:translateY(20px);transition:transform 0.25s;}
+  .modal-overlay.open .modal{transform:translateY(0);}
+  .modal-title{font-size:22px;font-weight:900;margin-bottom:20px;}
+  .modal-price{font-size:40px;font-weight:900;margin-bottom:4px;}
+  .modal-change{font-size:14px;font-weight:600;margin-bottom:22px;}
+  .amount-row{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+  .amount-label{font-size:14px;color:rgba(255,255,255,0.6);flex:1;}
+  .amount-input{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:12px;color:#fff;font-size:18px;font-weight:700;padding:10px 16px;width:120px;outline:none;text-align:right;font-family:'Nunito',sans-serif;}
+  .amount-input:focus{border-color:var(--mint);}
+  .total-row{background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.2);border-radius:12px;padding:16px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;}
+  .total-label{font-size:13px;color:rgba(255,255,255,0.5);}
+  .total-val{font-size:22px;font-weight:900;color:var(--mint);}
+  .modal-btns{display:flex;gap:12px;}
+  .modal-buy{flex:1;background:linear-gradient(135deg,var(--mint),#00B894);color:var(--dark);border:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:16px;padding:14px;border-radius:100px;cursor:pointer;transition:all 0.2s;}
+  .modal-cancel{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);font-family:'Nunito',sans-serif;font-weight:700;font-size:16px;padding:14px 22px;border-radius:100px;cursor:pointer;}
+
+  .notif{position:fixed;top:80px;right:24px;z-index:300;background:var(--navy);border:1px solid rgba(0,212,170,0.3);border-radius:14px;padding:16px 20px;min-width:260px;transform:translateX(120%);transition:transform 0.35s cubic-bezier(0.175,0.885,0.32,1.275);box-shadow:0 16px 40px rgba(0,0,0,0.4);}
+  .notif.show{transform:translateX(0);}
+  .notif-head{font-size:14px;font-weight:700;margin-bottom:4px;}
+  .notif-body{font-size:13px;color:rgba(255,255,255,0.6);}
+
+  footer{position:relative;z-index:1;background:rgba(255,255,255,0.02);border-top:1px solid var(--border);padding:48px 40px;text-align:center;color:rgba(255,255,255,0.35);font-size:14px;}
+  footer .logo{font-size:22px;display:block;margin-bottom:12px;}
+  ::-webkit-scrollbar{width:6px;}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:100px;}
+  .result-screen{text-align:center;padding:12px 0;}
+  .result-big{font-size:64px;margin-bottom:12px;}
+  .result-score{font-size:30px;font-weight:900;margin-bottom:8px;}
+  .result-msg{font-size:15px;color:rgba(255,255,255,0.6);margin-bottom:16px;line-height:1.6;}
+  .result-xp{font-size:19px;font-weight:700;color:var(--gold);margin-bottom:22px;}
+  .result-btns{display:flex;gap:12px;justify-content:center;}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+</div>
+
+<nav>
+  <div class="logo">Fin<span>Quest</span> 🚀</div>
+  <div class="nav-links">
+    <button onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'})" class="active">Ana Sayfa</button>
+    <button onclick="document.getElementById('lessons').scrollIntoView({behavior:'smooth'})">Dersler</button>
+    <button onclick="showGames()">Oyunlar 🎮</button>
+    <button onclick="showApp()">Portföyüm</button>
+    <button class="nav-cta" onclick="showGames()">Oynamaya Başla →</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge"><div class="hero-dot"></div> Gerçek para yok. Gerçek beceriler var.</div>
+  <h1 class="hero-title">Yatırım yapmayı öğren.<br><span class="accent">Geleceğine yatır.</span></h1>
+  <p class="hero-sub">FinQuest, ortaokul ve lise öğrencilerine paranın nasıl çalıştığını eğlenceli oyunlar, simülasyonlar ve yapay zeka mentörüyle öğretiyor.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="showGames()">🎮 Oynamaya Başla →</button>
+    <button class="btn-secondary" onclick="document.getElementById('levels').scrollIntoView({behavior:'smooth'})">Seviye Seç</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num mint">50.000₺</div><div class="stat-label">Sanal başlangıç bakiyesi</div></div>
+    <div class="stat-item"><div class="stat-num gold">4</div><div class="stat-label">Eğlenceli mini oyun</div></div>
+    <div class="stat-item"><div class="stat-num coral">1</div><div class="stat-label">Yapay zeka mentörün</div></div>
+  </div>
+</section>
+
+<!-- SEVİYE -->
+<section id="levels">
+  <div class="section-header">
+    <div class="section-label">⚡ Yolunu seç</div>
+    <h2 class="section-title">Seviyeni belirle</h2>
+    <p class="section-sub">İçerik sınıfına göre ayarlanır. İstediğin zaman değiştirebilirsin.</p>
+  </div>
+  <div class="level-cards">
+    <div class="level-card" id="card-middle" onclick="selectLevel('middle')">
+      <div class="level-emoji">🌱</div>
+      <div class="level-name">Ortaokul</div>
+      <div class="level-grade">6–8. Sınıf · 11–14 Yaş</div>
+      <p class="level-desc">Temelden başla — para nedir, tasarruf neden önemli, ilk sanal yatırımını nasıl yaparsın?</p>
+      <div class="level-topics"><span class="topic-pill">Tasarruf</span><span class="topic-pill">Bütçe</span><span class="topic-pill">Hisse 101</span><span class="topic-pill">Risk</span></div>
+    </div>
+    <div class="level-card" id="card-high" onclick="selectLevel('high')">
+      <div class="level-emoji">🚀</div>
+      <div class="level-name">Lise</div>
+      <div class="level-grade">9–12. Sınıf · 14–18 Yaş</div>
+      <p class="level-desc">Gerçek portföy stratejileri, çeşitlendirme, kripto temelleri ve piyasa analizi.</p>
+      <div class="level-topics"><span class="topic-pill">Portföy Teorisi</span><span class="topic-pill">ETF</span><span class="topic-pill">Tahvil</span><span class="topic-pill">Kripto 101</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- OYUNLAR -->
+<section id="games-hub" style="padding:80px 40px;">
+  <div class="section-header">
+    <div class="section-label">🎮 Mini Oyunlar</div>
+    <h2 class="section-title">Oyna &amp; Öğren</h2>
+    <p class="section-sub">Her oyun XP kazandırır ve gerçek finans becerileri öğretir.</p>
+  </div>
+  <div class="games-grid">
+    <div class="game-card mint-t">
+      <div class="game-glow"></div>
+      <div class="game-icon">📈</div>
+      <div class="game-name">Piyasa Tahmincisi</div>
+      <p class="game-desc">Hisse fiyatı yükselecek mi düşecek mi? Tahmin et, puan kazan! Her doğru cevap seni zengin eder.</p>
+      <div class="game-meta"><span class="game-tag">⚡ Hızlı</span><span class="game-tag">+50 XP</span><span class="game-tag">10 Tur</span></div>
+      <button class="play-btn" onclick="openGame('market')">Oyna →</button>
+    </div>
+    <div class="game-card gold-t">
+      <div class="game-glow"></div>
+      <div class="game-icon">🧠</div>
+      <div class="game-name">Finans Bilgi Yarışması</div>
+      <p class="game-desc">10 soruluk finans testi! Faiz, enflasyon, yatırım... Kaç puan alabileceksin?</p>
+      <div class="game-meta"><span class="game-tag">🏆 Yarışma</span><span class="game-tag">+100 XP</span><span class="game-tag">10 Soru</span></div>
+      <button class="play-btn" onclick="openGame('quiz')">Oyna →</button>
+    </div>
+    <div class="game-card coral-t">
+      <div class="game-glow"></div>
+      <div class="game-icon">💰</div>
+      <div class="game-name">Bütçe Ustası</div>
+      <p class="game-desc">Verilen para ile en akıllı harcamayı yap! Ne alsın ne bırak — aylık bütçeni dengele.</p>
+      <div class="game-meta"><span class="game-tag">🎯 Strateji</span><span class="game-tag">+75 XP</span><span class="game-tag">3 Senaryo</span></div>
+      <button class="play-btn" onclick="openGame('budget')">Oyna →</button>
+    </div>
+    <div class="game-card indigo-t">
+      <div class="game-glow"></div>
+      <div class="game-icon">🏎️</div>
+      <div class="game-name">Yatırım Yarışı</div>
+      <p class="game-desc">Hisse, altın, tahvil veya kripto — hangisi kazanır? Seçimini yap ve sonucu gör!</p>
+      <div class="game-meta"><span class="game-tag">🎲 Şans &amp; Strateji</span><span class="game-tag">+60 XP</span><span class="game-tag">Anlık</span></div>
+      <button class="play-btn" onclick="openGame('race')">Oyna →</button>
+    </div>
+  </div>
+</section>
+
+<!-- DERSLER -->
+<section id="lessons">
+  <div class="section-header">
+    <div class="section-label">📚 XP Kazan</div>
+    <h2 class="section-title">Ders Parkuru</h2>
+    <p class="section-sub">XP kazandıkça yeni piyasaların kilidi açılır.</p>
+  </div>
+  <div class="lessons-grid" id="lessonsGrid"></div>
+</section>
+
+<!-- PORTFÖY -->
+<section id="app">
+  <div class="app-inner">
+    <div class="app-header">
+      <div><div class="section-label" id="levelLabel">🌱 Ortaokul Modu</div><h2 class="app-title">Portföyüm</h2></div>
+      <div class="xp-bar-wrap">
+        <div class="xp-label">XP</div>
+        <div class="xp-track"><div class="xp-fill" id="xpFill" style="width:35%"></div></div>
+        <div class="xp-num" id="xpNum">350 / 1000</div>
+      </div>
+    </div>
+    <div class="portfolio-grid">
+      <div class="port-card"><div class="port-label">Toplam Bakiye</div><div class="port-value" id="totalBalance">50.000₺</div><div class="port-change pos" id="totalChange">+0₺ (%0,00)</div></div>
+      <div class="port-card"><div class="port-label">Yatırılan</div><div class="port-value" id="investedVal">0₺</div></div>
+      <div class="port-card"><div class="port-label">Nakit</div><div class="port-value" id="cashVal">50.000₺</div></div>
+      <div class="port-card"><div class="port-label">Bugünkü Değişim</div><div class="port-value pos" id="dayChange">+0₺</div></div>
+    </div>
+    <div class="main-cols">
+      <div style="display:flex;flex-direction:column;gap:24px;">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title">Portföy Büyümesi</div><div style="font-size:12px;color:rgba(255,255,255,0.4);">Simülasyon · 30 gün</div></div>
+          <div class="chart-area"><canvas id="portfolioChart" height="180"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title">📈 Bugünkü Piyasa</div><div style="font-size:12px;color:var(--mint);font-weight:600;">Canlı Sim</div></div>
+          <div id="stockList"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title">💼 Varlıklarım</div></div>
+          <div id="holdingsList"><div style="padding:32px;text-align:center;color:rgba(255,255,255,0.35);font-size:14px;">Henüz varlık yok. İlk hisseni satın al! 👆</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title">🏆 Başarımlar</div></div>
+          <div class="achievement-grid" id="achievementGrid"></div>
+        </div>
+      </div>
+      <div class="panel" style="display:flex;flex-direction:column;height:fit-content;position:sticky;top:80px;">
+        <div class="panel-header">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--mint),#00B894);display:flex;align-items:center;justify-content:center;font-size:18px;">🤖</div>
+            <div><div class="panel-title">FinBot Yapay Zeka</div><div style="font-size:11px;color:var(--mint);font-weight:600;">● Çevrimiçi</div></div>
+          </div>
+        </div>
+        <div class="chat-wrap">
+          <div class="chat-messages" id="chatMessages"></div>
+          <div class="quick-chips" id="quickChips"></div>
+          <div class="chat-footer">
+            <input class="chat-input" id="chatInput" placeholder="FinBot'a her şeyi sorabilirsin..." onkeydown="if(event.key==='Enter')sendChat()">
+            <button class="chat-send" onclick="sendChat()">➤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="logo">FinQuest 🚀</span>
+  Meraklı öğrenciler için yapıldı · Sanal para, gerçek bilgi · © 2025 FinQuest
+</footer>
+
+<!-- SATIN AL MODALİ -->
+<div class="modal-overlay" id="buyModal">
+  <div class="modal">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+      <div style="font-size:36px;" id="modalIcon"></div>
+      <div><div class="modal-title" id="modalName" style="margin-bottom:2px;"></div><div style="font-size:12px;color:rgba(255,255,255,0.4);" id="modalTicker"></div></div>
+    </div>
+    <div class="modal-price" id="modalPrice"></div>
+    <div class="modal-change" id="modalChange"></div>
+    <div class="amount-row"><div class="amount-label">Adet</div><input class="amount-input" id="sharesInput" type="number" value="1" min="1" oninput="updateTotal()"></div>
+    <div class="total-row"><div class="total-label">Toplam tutar</div><div class="total-val" id="totalCost">0₺</div></div>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeModal()">İptal</button>
+      <button class="modal-buy" onclick="confirmBuy()">Satın Al 🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- OYUN MODALİ -->
+<div class="gmo" id="gameModal">
+  <div class="gm">
+    <div class="gmh"><div class="gmt" id="gmTitle"></div><button class="xbtn" onclick="closeGame()">✕</button></div>
+    <div class="gmb" id="gmBody"></div>
+  </div>
+</div>
+
+<!-- BİLDİRİM -->
+<div class="notif" id="notif">
+  <div class="notif-head" id="notifHead"></div>
+  <div class="notif-body" id="notifBody"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// ── VERİ ──
+let currentLevel='middle', cash=50000, holdings={}, xp=350, selectedStock=null, chartInstance=null;
+
+const stocks={
+  middle:[
+    {id:'NVLY',name:'Novalay',ticker:'NVLY',icon:'🔷',price:182.50,change:1.2},
+    {id:'KRGV',name:'Kargova',ticker:'KRGV',icon:'📦',price:178.30,change:-0.8},
+    {id:'SFNX',name:'SoftNexus',ticker:'SFNX',icon:'💻',price:415.20,change:0.5},
+    {id:'DRKL',name:'DreamKale',ticker:'DRKL',icon:'🏰',price:91.40,change:-1.5},
+    {id:'ZMST',name:'ZoomStep',ticker:'ZMST',icon:'👟',price:78.60,change:2.1},
+    {id:'BGRD',name:'BurgerDünya',ticker:'BGRD',icon:'🍔',price:283.10,change:0.3},
+  ],
+  high:[
+    {id:'VLTR',name:'VoltRun',ticker:'VLTR',icon:'⚡',price:244.80,change:3.2},
+    {id:'PXLC',name:'PixelCore',ticker:'PXLC',icon:'🎮',price:875.40,change:2.8},
+    {id:'QRIX',name:'QueriX',ticker:'QRIX',icon:'🔍',price:174.20,change:-0.4},
+    {id:'SCLS',name:'SocialSphere',ticker:'SCLS',icon:'👓',price:505.60,change:1.7},
+    {id:'KPTX',name:'KriptoX ETF',ticker:'KPTX',icon:'₿',price:38.20,change:-2.3},
+    {id:'E500',name:'Endeks500 ETF',ticker:'E500',icon:'📊',price:512.40,change:0.6},
+    {id:'DHLB',name:'Değer Holding B',ticker:'DHLB',icon:'🎩',price:401.30,change:0.1},
+  ]
+};
+
+const lessonData={
+  middle:[
+    {emoji:'💰',title:'Para Nedir?',desc:'Paranın takas sisteminden dijital ödemelere nasıl evrildiğini keşfet.',color:'mint',xp:50,progress:100},
+    {emoji:'🏦',title:'Biriktirme & Harcama',desc:'Küçük tasarrufların nasıl büyük farklar yarattığını öğren.',color:'gold',xp:75,progress:60},
+    {emoji:'📈',title:'Hisse Senedine Giriş',desc:'"Hisse sahibi olmak" aslında ne anlama gelir?',color:'coral',xp:100,progress:0},
+    {emoji:'🎲',title:'Risk Nedir?',desc:'Yüksek risk, yüksek kazanç mı? Her zaman değil.',color:'indigo',xp:100,progress:0},
+    {emoji:'🛒',title:'Bütçe Planlaması',desc:'Paranın senin için çalışmasını sağlayacak bir plan yap.',color:'mint',xp:75,progress:0},
+    {emoji:'🌍',title:'Neden Şirketler Büyür?',desc:'Küçük dükkanlardan küresel markalara büyümenin hikâyesi.',color:'gold',xp:100,progress:0},
+  ],
+  high:[
+    {emoji:'📊',title:'Portföy Teorisi',desc:'Çeşitlendirme, korelasyon ve tüm yumurtaları tek sepete koymamak.',color:'mint',xp:150,progress:80},
+    {emoji:'🔄',title:'ETF vs Hisse',desc:'Endeks fonları yatırımı sonsuza değiştirdi. İşte nasıl.',color:'gold',xp:125,progress:40},
+    {emoji:'📉',title:'Ayı ve Boğa Piyasaları',desc:'Piyasalar döngüseldir. Kazananlar işaretleri okumayı bilir.',color:'coral',xp:150,progress:0},
+    {emoji:'₿',title:'Kripto Temelleri',desc:'Blockchain, merkeziyetsizlik ve kripto fiyatlarını neler belirler.',color:'indigo',xp:200,progress:0},
+    {emoji:'🏛️',title:'Tahvil & Sabit Getiri',desc:'Devlet tahvilleri, getiri eğrisi ve güvenli limanlar.',color:'mint',xp:150,progress:0},
+    {emoji:'📰',title:'Bilanço Okumak',desc:'Şirket jargonunu yatırım içgörüsüne çevir.',color:'gold',xp:175,progress:0},
+  ]
+};
+
+const achievements=[
+  {emoji:'🌱',label:'İlk Adım',earned:true},
+  {emoji:'💸',label:'İlk Alım',earned:false},
+  {emoji:'🏆',label:'İlk Kâr',earned:false},
+  {emoji:'📚',label:'Akademisyen',earned:true},
+  {emoji:'🔥',label:'3 Günlük Seri',earned:false},
+  {emoji:'💎',label:'Elmas El',earned:false},
+  {emoji:'🧠',label:'Uzman',earned:false},
+  {emoji:'🚀',label:'Aya Doğru',earned:false},
+];
+
+const chips={
+  middle:['Hisse nedir?','Nasıl başlarım?','Risk nedir?','Fiyatlar neden değişir?'],
+  high:['Çeşitlendirme nedir?','Temettü nasıl işler?','ETF nedir?','Enflasyon neden önemli?']
+};
+
+// ── YARDIMCILAR ──
+function fmt(n){return n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+'₺';}
+function showNotif(h,b){const n=document.getElementById('notif');document.getElementById('notifHead').textContent=h;document.getElementById('notifBody').textContent=b;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),3500);}
+
+// ── SEVİYE ──
+function selectLevel(l){
+  currentLevel=l;
+  document.querySelectorAll('.level-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('card-'+l).classList.add('selected');
+  renderLessons();
+  showNotif('Seviye güncellendi!',l==='middle'?'🌱 Ortaokul modu aktif':'🚀 Lise modu aktif');
+}
+
+// ── OYUNLAR ──
+function showGames(){document.getElementById('games-hub').scrollIntoView({behavior:'smooth'});}
+
+// ── PORTFÖY ──
+function showApp(){
+  const a=document.getElementById('app');a.style.display='block';a.classList.add('visible');
+  a.scrollIntoView({behavior:'smooth'});
+  document.getElementById('levelLabel').textContent=currentLevel==='middle'?'🌱 Ortaokul Modu':'🚀 Lise Modu';
+  renderStocks();renderAchievements();renderChart();initChat();
+}
+
+// ── DERSLER ──
+function renderLessons(){
+  document.getElementById('lessonsGrid').innerHTML=lessonData[currentLevel].map(l=>`
+    <div class="lesson-card" onclick="startLesson('${l.title}')">
+      <span class="lesson-xp ${l.color}">+${l.xp} XP</span>
+      <div class="lesson-emoji">${l.emoji}</div>
+      <div class="lesson-title">${l.title}</div>
+      <p class="lesson-desc">${l.desc}</p>
+      <div class="lesson-progress">
+        <div class="lesson-prog-label"><span>İlerleme</span><span>${l.progress}%</span></div>
+        <div class="prog-track"><div class="prog-fill ${l.color}" style="width:${l.progress}%"></div></div>
+      </div>
+    </div>`).join('');
+}
+const lessonContent={
+  'Para Nedir?':{
+    steps:[
+      {icon:'🪙',title:'Takas Sistemi',text:'Tarihte insanlar ihtiyaçlarını birbirleriyle takas yaparak karşılardı. Elinde tahıl olan, et için başka biriyle değiş tokuş yapardı. Ama bu sistemin sorunu büyüktü: her iki tarafın da tam olarak birbirinin istediğine sahip olması gerekiyordu.'},
+      {icon:'🐚',title:'İlk Para',text:'İnsanlar bu sorunu çözmek için ortak bir değer aracı buldular. Deniz kabukları, tuz, değerli taşlar... Sonunda altın ve gümüş sikkeler en yaygın para biçimi oldu. Herkes değerini kabul ettiği için alışverişi kolaylaştırdı.'},
+      {icon:'💵',title:'Kağıt Para & Bankalar',text:'Altın taşımak ağır ve tehlikeliydi. Bankalar ortaya çıktı: altınını bankaya yatırıyor, karşılığında kağıt senet alıyordun. Zamanla bu senetler "para" oldu. Bugün kağıt paralar devlet güvencesiyle değer taşır.'},
+      {icon:'📱',title:'Dijital Para',text:'Günümüzde paranın büyük çoğunluğu fiziksel bile değil! Banka hesabındaki rakamlar, kredi kartı ödemeleri, mobil transferler... Para artık bir kavram: güven ve değer transferi. Kripto paralar bu dönüşümün en yeni halkası.'},
+    ],
+    quiz:{q:'Takas sisteminin en büyük sorunu neydi?',opts:['Taşımak zordu','Her iki tarafın da birbirinin istediğine sahip olması gerekiyordu','Devlet izni gerekiyordu','Çok pahalıydı'],ans:1,exp:'Tam da doğru! Takas için "çifte istek örtüşmesi" gerekiyordu — bu yüzden para icat edildi.'}
+  },
+  'Biriktirme & Harcama':{
+    steps:[
+      {icon:'💰',title:'Neden Biriktiririz?',text:'Biriktirme, bugünkü harcamayı erteleyerek geleceğe yatırım yapmaktır. Acil durumlar için tampon oluşturur, büyük hedeflere (üniversite, araba, ev) ulaşmayı sağlar ve sana özgürlük tanır.'},
+      {icon:'📊',title:'50/30/20 Kuralı',text:'Gelirini 3 parçaya böl: %50 zorunlu giderler (kira, fatura, yemek), %30 istekler (eğlence, alışveriş), %20 tasarruf ve yatırım. Bu basit kural finansal dengeyi kurmanın en iyi yollarından biri.'},
+      {icon:'🌱',title:'Bileşik Faizin Gücü',text:'1.000₺ yi %10 faizle bir yıl bankada tutarsan 1.100₺ olur. İkinci yıl 1.100₺ nin %10 u büyür: 1.210₺. Üçüncü yıl 1.331₺... Faiz üstüne faiz kazanırsın. 10 yılda 1.000₺ nin 2.594₺ ye ulaşmasına "bileşik faiz" der.'},
+      {icon:'🎯',title:'Küçük Tasarrufların Büyük Etkisi',text:'Her gün 10₺ tasarruf et. Yılda 3.650₺. 10 yılda 36.500₺ — faiz dahil çok daha fazlası. Küçük tutarlar önemsiz görünür ama zaman geçtikçe inanılmaz büyüklüklere ulaşır.'},
+    ],
+    quiz:{q:'50/30/20 kuralında %20 ne için ayrılır?',opts:['Eğlence harcamaları','Zorunlu giderler','Tasarruf ve yatırım','Vergi'],ans:2,exp:'Doğru! %20 tasarruf ve yatırım için ayrılır. Bu para, geleceğin için çalışır!'}
+  },
+  'Hisse Senedine Giriş':{
+    steps:[
+      {icon:'🏢',title:'Şirket Nedir?',text:'Bir şirket, bir ürün veya hizmet satarak para kazanmaya çalışan organizasyondur. Küçük bir bakkaldan milyarlarca liralık holdinglere kadar hepsi aynı temel mantıkla çalışır: değer yarat, karşılığında para al.'},
+      {icon:'📈',title:'Hisse Senedi Nedir?',text:'Büyük şirketler büyümek için paraya ihtiyaç duyar. Bu parayı herkese küçük parçalar satarak bulabilirler — işte bu parçalara "hisse senedi" denir. Bir hisse alırsan o şirketin küçük bir ortağı olursun!'},
+      {icon:'💹',title:'Fiyatlar Nasıl Belirlenir?',text:'Hisse fiyatı, arz ve talep dengesiyle belirlenir. Çok kişi bir hisseyi almak isterse fiyat yükselir. Satmak isteyenler çoğalırsa düşer. Şirketin kâr açıklamaları, haberler, ekonomi — hepsi fiyatı etkiler.'},
+      {icon:'🤔',title:'Neden Hisse Almalıyım?',text:'Mevduat faizi enflasyonun altında kalırsa paranın değeri erir. Hisse senetleri uzun vadede enflasyonun çok üzerinde getiri sağlayabilir. Ama kısa vadede fiyatlar iner çıkar — bu normaldir, paniklememeyi öğrenmek gerekir.'},
+    ],
+    quiz:{q:'Bir hisse senedi satın aldığında ne olur?',opts:['Şirkete borç verirsin','Şirketin küçük bir ortağı olursun','Şirkette işe başlarsın','Bankaya para yatırırsın'],ans:1,exp:'Evet! Hisse sahibi = şirket ortağı. Şirket büyüdükçe hisselerinin değeri de artar!'}
+  },
+  'Risk Nedir?':{
+    steps:[
+      {icon:'🎲',title:'Risk Tanımı',text:'Yatırımda risk, beklediğin getiriyi elde edememe ya da para kaybetme ihtimalidir. Her yatırım az ya da çok risk taşır. Risksiz yatırım diye bir şey yoktur — devlet tahvili bile enflasyon riski taşır.'},
+      {icon:'⚖️',title:'Risk-Getiri Dengesi',text:'Altın kural: yüksek risk = yüksek potansiyel getiri, düşük risk = düşük ama daha garantili getiri. Kripto paralar yüzde yüzlerce kazandırabilir ama yüzde elliler kaybettirebilir. Devlet tahvili az kazandırır ama garantiye yakındır.'},
+      {icon:'🧺',title:'Çeşitlendirme ile Risk Azaltma',text:'Tüm paranı tek bir yere koyma! Farklı sektörler, farklı ülkeler, farklı yatırım araçları... Biri düşerken diğeri yükselebilir. Çeşitlendirme, riski sıfırlamaz ama etkisini önemli ölçüde azaltır.'},
+      {icon:'⏳',title:'Zaman Ufku ve Risk',text:'Ne zaman paraya ihtiyaçların var? 1 yıl içindeyse riskli yatırımlar tehlikeli olabilir. 10 yıl sonrası için biriktiriyorsan kısa vadeli düşüşler seni etkilemez. Uzun vadede piyasalar tarihsel olarak hep yukarı gitti.'},
+    ],
+    quiz:{q:'Riski azaltmanın en iyi yolu nedir?',opts:['Hiç yatırım yapmamak','Sadece altın almak','Çeşitlendirme yapmak','En ucuz hisseyi almak'],ans:2,exp:'Doğru! Çeşitlendirme tek bir yatırımın batmasının seni mahvetmesini önler.'}
+  },
+  'Bütçe Planlaması':{
+    steps:[
+      {icon:'📋',title:'Bütçe Nedir?',text:'Bütçe, belirli bir dönemde ne kadar gelir elde edeceğini ve bu geliri nasıl harcayacağını planlamaktır. Yaptığın plan seni disipline sokar ve hedeflerine ulaşmanda rehberlik eder.'},
+      {icon:'📝',title:'Gelir ve Giderleri Listele',text:'İlk adım: tüm gelir kaynaklarını yaz (harçlık, part-time iş, vb.). Sonra tüm giderleri listele: zorunlu (yemek, ulaşım), yarı zorunlu (telefon faturası), lüks (eğlence, kıyafet). Neye ne kadar harcadığını görmek şaşırtıcı olabilir!'},
+      {icon:'✂️',title:'Gereksizleri Kes',text:'Listene baktığında hangi harcamalar gereksiz görünüyor? Günde 3 kez kafe kahvesi? Hiç izlemediğin abonelikler? Küçük kesintiler ay sonunda büyük fark yaratır. Kaybetmeyeceğin şeyleri kes, sevdiklerini koru.'},
+      {icon:'🎯',title:'Hedef Belirle',text:'Birikmekte olan paranın bir hedefi olsun: yeni bir telefon, tatil, üniversite fonu... Hedefsiz tasarruf zordur. Hedefe ne kadar sürede ulaşacağını hesapla ve her ay düzenli biriktir. Göreceksin, hedefine ulaşmak çok tatmin edici!'},
+    ],
+    quiz:{q:'Bütçe planlamanın ilk adımı nedir?',opts:['Tasarrufu başlatmak','Tüm gelir ve giderleri listelemek','Harcamaları kesmek','Yatırım yapmak'],ans:1,exp:'Evet! Önce nerede durduğunu görmek gerekir. Gelir-gider tablosu her şeyin başlangıcıdır.'}
+  },
+  'Neden Şirketler Büyür?':{
+    steps:[
+      {icon:'🌱',title:'Büyümenin Nedenleri',text:'Şirketler büyümek ister çünkü: daha fazla kâr eder, daha güçlü konuma gelir, rakipleri geçer ve yatırımcıları çeker. Küçük kalmak daha kolay ama rekabette geri kalma riskini de beraberinde getirir.'},
+      {icon:'🔄',title:'Yeniden Yatırım',text:'Kâr eden bir şirket bu parayı dağıtmak yerine yeniden işe yatırabilir: yeni fabrikalar, daha iyi ürünler, yeni pazarlar. Bu "büyüme döngüsü" şirketi daha değerli kılar ve hisse fiyatını yükseltir.'},
+      {icon:'🌍',title:'Ölçek Ekonomisi',text:'Ne kadar büyük üretirsen birim maliyetin o kadar düşer. 1 milyon ürün üretmek 1.000 ürün üretmekten çok daha ucuza gelir. Bu "ölçek ekonomisi" büyük şirketlere devasa avantaj sağlar.'},
+      {icon:'💡',title:'İnovasyon ve Rekabet',text:'En hızlı büyüyen şirketler yeni sorunlara yeni çözümler bulanlardır. Müşteri ihtiyacını daha iyi karşıla, fiyatı düşür ya da deneyimi iyileştir — büyüme kaçınılmaz olur. Tarihin en değerli şirketleri hep bu yolu izledi.'},
+    ],
+    quiz:{q:'Ölçek ekonomisi ne anlama gelir?',opts:['Küçük şirket olmak daha karlıdır','Büyük üretimde birim maliyet düşer','Büyük şirketler daha az vergi öder','Çok çalışan istihdam etmek'],ans:1,exp:'Aynen! Daha fazla üretince her bir ürünün maliyeti düşer — bu büyük şirketlerin avantajı.'}
+  },
+  'Portföy Teorisi':{
+    steps:[
+      {icon:'📊',title:'Portföy Nedir?',text:'Portföy, sahip olduğun tüm yatırımların toplamıdır. Hisseler, tahviller, altın, kripto — hepsi bir arada portföyünü oluşturur. İyi bir portföy, riski dengeler ve uzun vadede istikrarlı büyür.'},
+      {icon:'📉',title:'Korelasyon',text:'İki varlık aynı yönde hareket ediyorsa "pozitif korelasyon", zıt yönde hareket ediyorsa "negatif korelasyon" var demektir. Portföyde negatif korelasyonlu varlıklar tutmak riski azaltır: biri düşerken diğeri yükselebilir.'},
+      {icon:'🎯',title:'Modern Portföy Teorisi',text:'Nobel ödüllü Harry Markowitz nin geliştirdiği bu teoriye göre: aynı getiri için riski minimize edebilirsin ya da aynı risk için getiriyi maksimize edebilirsin — doğru çeşitlendirmeyle. "Verimli sınır" bu optimum noktaları gösterir.'},
+      {icon:'⚖️',title:'Varlık Dağılımı',text:'Kaç yaşındasın? Ne zaman paraya ihtiyacın var? Risk toleransın ne? Bu sorulara göre hisse/tahvil/nakit dengesini kurarsın. Genç yatırımcılar genellikle daha fazla hisse tutabilir çünkü zamanları var.'},
+    ],
+    quiz:{q:'Negatif korelasyonlu varlıklar tutmanın avantajı nedir?',opts:['Daha fazla kâr elde etmek','Biri düşerken diğeri yükselebilir','Vergi avantajı sağlamak','Daha likit olmak'],ans:1,exp:'Doğru! Birbirinin tersine hareket eden varlıklar portföy oynaklığını azaltır.'}
+  },
+  'ETF vs Hisse':{
+    steps:[
+      {icon:'📦',title:'ETF Nedir?',text:'ETF (Borsa Yatırım Fonu), içinde birçok hisse veya tahvil barındıran bir sepettir. Tek bir ETF alarak yüzlerce şirkete aynı anda ortak olabilirsin. Hisse gibi borsada alınıp satılır.'},
+      {icon:'🔍',title:'Tek Hisse vs ETF',text:'Tek bir şirketin hissesini alırsan o şirketle kaderin birleşir: büyürse kazanırsın, batar ya da zor günler geçirirse kaybedersin. ETF da ise yüzlerce şirkete yayılırsın — bir tanesi batsa diğerleri seni ayakta tutar.'},
+      {icon:'💰',title:'Maliyet Farkı',text:'Aktif yönetilen fonlar yüksek yönetim ücreti alır. İyi ETF ler ise çok düşük maliyetle piyasayı takip eder. Araştırmalar, uzun vadede düşük maliyetli endeks ETF lerinin aktif yönetilen fonların büyük çoğunluğunu geçtiğini gösteriyor.'},
+      {icon:'🌍',title:'Çeşit ve Erişim',text:'S&P 500 endeksi ETF u alarak Amerika\'nın 500 büyük şirketine ortak olursun. Teknoloji ETF u, sağlık ETF u, Asya piyasası ETF u... İstediğin sektöre veya bölgeye tek tıkla giriş imkânı sunar.'},
+    ],
+    quiz:{q:'ETF nın tek hisseye göre temel avantajı nedir?',opts:['Daha yüksek getiri','Anında çeşitlendirme','Vergi muafiyeti','Ücretsiz alım satım'],ans:1,exp:'Evet! ETF tek işlemde onlarca veya yüzlerce varlığa yatırım yapmanı sağlar.'}
+  },
+  'Ayı ve Boğa Piyasaları':{
+    steps:[
+      {icon:'🐂',title:'Boğa Piyasası',text:'Piyasalar uzun süre yükseliyor mu? Bu "boğa piyasası" dur. Güçlü ekonomi, düşük işsizlik, artan şirket kârları boğa piyasasını besler. Herkes iyimserdir, yatırımcılar hisse alır, fiyatlar yükselir. 2009-2020 tarihin en uzun boğa piyasasıydı.'},
+      {icon:'🐻',title:'Ayı Piyasası',text:'Piyasalar tepe noktasından %20 veya daha fazla düşerse "ayı piyasası" başlar. Ekonomik yavaşlama, resesyon korkusu, kötü haberler... Herkes satar, fiyatlar düşer. Ama tarihsel olarak her ayı piyasasından sonra yeni bir boğa geldi.'},
+      {icon:'🔄',title:'Döngüsellik',text:'Piyasalar döngüseldir: yükseliş → coşku → zirve → düşüş → panik → dip → toparlanma → yükseliş... Bu döngü tekrar tekrar yaşanır. Tarihi bilen yatırımcı, dibinde alıp zirvesinde satarak avantaj sağlayabilir — ama zamanlamak çok zordur.'},
+      {icon:'🧘',title:'Paniksiz Yatırım',text:'Ayı piyasasında panikleyip satmak çoğunlukla en kötü karardır. Tarih şunu gösterir: sabırlı kalan ve düzenli yatırım yapan uzun vadede her zaman kazandı. Düşüş, ucuza alım fırsatı da olabilir.'},
+    ],
+    quiz:{q:'Ayı piyasası ne anlama gelir?',opts:['Piyasaların %5 düşmesi','Tepe noktasından %20+ düşüş','Sadece hisse senetlerinin düşmesi','Borsa kapanması'],ans:1,exp:'Doğru! %20 veya üzeri düşüş ayı piyasası olarak tanımlanır. Korkulacak ama paniklenecek bir şey değil!'}
+  },
+  'Kripto Temelleri':{
+    steps:[
+      {icon:'⛓️',title:'Blockchain Nedir?',text:'Blockchain, işlemlerin binlerce bilgisayarda eş zamanlı kaydedildiği dağıtık bir defterdir. Hiçbir merkezi otorite yoktur. Bir kez kaydedilen işlem değiştirilemez. Bu "merkeziyetsizlik" kripto paraların temelini oluşturur.'},
+      {icon:'₿',title:'Bitcoin ve Ötesi',text:'Bitcoin, 2009 da Satoshi Nakamoto tarafından tanıtılan ilk kripto paradır. Toplam arzı 21 milyon ile sınırlıdır — bu kıtlık değerini destekler. Ethereum ise üstüne uygulama geliştirilebilen bir blockchain platformudur.'},
+      {icon:'📉',title:'Volatilite ve Risk',text:'Kripto paralar son derece volatildir. Bir günde %20 yükselip %30 düşebilir. Bu hem büyük kazanç hem de büyük kayıp demektir. Kripto, yüksek risk toleransı olan ve kaybetmeyi göze alabileceğin para için değerlendirilen bir varlık sınıfıdır.'},
+      {icon:'🔮',title:'Gelecek mi Balon mu?',text:'Kripto savunucuları bunun finansın geleceği olduğunu, bankaları ve aracıları ortadan kaldıracağını söyler. Eleştirmenler ise spekülatif bir balon olduğunu iddia eder. Gerçek muhtemelen ikisi arasındadır — teknoloji kalmaya devam edecek ama hangi para birimleri hayatta kalacak belirsiz.'},
+    ],
+    quiz:{q:'Blockchain ın temel özelliği nedir?',opts:['Hızlı işlem yapması','Merkezi bir banka tarafından yönetilmesi','Dağıtık ve değiştirilemez kayıt sistemi','Sadece Bitcoin için kullanılması'],ans:2,exp:'Kesinlikle! Blockchain dağıtık ve değiştirilemez yapısıyla güveni merkezi otoriteye ihtiyaç duymadan sağlar.'}
+  },
+  'Tahvil & Sabit Getiri':{
+    steps:[
+      {icon:'🏛️',title:'Tahvil Nedir?',text:'Tahvil, bir devlete veya şirkete borç verdiğinin belgesidir. Karşılığında düzenli faiz (kupon) alırsın ve vade sonunda anaparany geri alırsın. Hisseden farkı: şirketin sahibi değil, alacaklısı olursun.'},
+      {icon:'📊',title:'Getiri Eğrisi',text:'Farklı vadelerdeki tahvillerin faiz oranlarını gösteren grafiğe "getiri eğrisi" denir. Normalde uzun vadeli tahviller daha yüksek faiz öder (belirsizlik primi). Getiri eğrisi tersine dönerse (kısa vade > uzun vade) bu genellikle resesyon habercisidir.'},
+      {icon:'⚖️',title:'Fiyat-Faiz İlişkisi',text:'Faiz oranları yükselince eski tahvillerin değeri düşer. Neden? Yeni tahviller daha yüksek faiz öder, kim eskiyi alsın? Tam tersi: faiz düşünce eski yüksek faizli tahviller değer kazanır. Bu ters ilişkiyi anlamak kritik!'},
+      {icon:'🛡️',title:'Güvenli Liman',text:'Piyasalar çalkantılıyken yatırımcılar "güvenli limanlara" kaçar: ABD Hazine tahvilleri, altın, İsviçre Frangı... Devlet tahvilleri risksiz sayılır çünkü devlet "para basabilir". Ama enflasyon riski unutulmamalı.'},
+    ],
+    quiz:{q:'Faiz oranları yükselince tahvil fiyatlarına ne olur?',opts:['Yükselir','Değişmez','Düşer','İkiye katlanır'],ans:2,exp:'Doğru! Faiz ve tahvil fiyatı ters orantılıdır. Faiz artarsa eski tahviller değer kaybeder.'}
+  },
+  'Bilanço Okumak':{
+    steps:[
+      {icon:'📰',title:'Bilanço Nedir?',text:'Bilanço (Balance Sheet), bir şirketin belirli bir andaki finansal durumunu gösterir: ne kadar varlığı var, ne kadar borcu var, ortaklara ne kalıyor. Denklem şudur: Varlıklar = Borçlar + Özsermaye.'},
+      {icon:'💼',title:'Gelir Tablosu',text:'Gelir tablosu şirkelin performansını gösterir: ne kadar sattı, maliyeti ne kadar, ne kadar kâr etti. "Brüt kâr" satışlardan direkt maliyeti çıkarınca kalır. "Net kâr" tüm giderlerden sonra şirkete kalan saf kazanç.'},
+      {icon:'💧',title:'Nakit Akışı',text:'Kâr açıklamak ile nakit toplamak farklı şeyler. Nakit akışı tablosu gerçek parayı gösterir: operasyondan, yatırımlardan ve finansmandan giren-çıkan. Kârlı görünen bir şirket nakit sıkıntısında olabilir!'},
+      {icon:'🔍',title:'Temel Oranlar',text:'P/E (Fiyat/Kazanç): piyasanın şirket için ödediği çarpan. Düşük P/E ucuz olabilir ya da kötü. P/B (Fiyat/Defter): şirketin piyasa değerinin defter değerine oranı. ROE (Özsermaye Kârlılığı): her liranın kaç lira kazandırdığı.'},
+    ],
+    quiz:{q:'Bilanço denkleminde Varlıklar neye eşittir?',opts:['Borçlar - Özsermaye','Borçlar + Özsermaye','Gelir - Gider','Nakit + Hisse'],ans:1,exp:'Temel muhasebe denklemi: Varlıklar = Borçlar + Özsermaye. Bu her zaman eşittir!'}
+  },
+};
+
+function startLesson(t){
+  const content=lessonContent[t];
+  if(!content){showNotif('🎓 Ders yakında!',t+' içeriği hazırlanıyor...');return;}
+  const overlay=document.createElement('div');
+  overlay.id='lessonOverlay';
+  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:600;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(12px);';
+  let stepIdx=0;
+  function renderStep(){
+    const step=content.steps[stepIdx];
+    const isLast=stepIdx===content.steps.length-1;
+    overlay.innerHTML=`
+    <div style="background:var(--navy);border:1px solid rgba(255,255,255,0.12);border-radius:28px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;">
+      <div style="padding:24px 28px 18px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mint);margin-bottom:4px;">📚 DERS</div>
+          <div style="font-size:19px;font-weight:900;">${t}</div>
+        </div>
+        <button onclick="document.getElementById('lessonOverlay').remove()" style="background:rgba(255,255,255,0.1);border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;">✕</button>
+      </div>
+      <div style="padding:28px;">
+        <div style="display:flex;gap:6px;margin-bottom:24px;">
+          ${content.steps.map((_,i)=>`<div style="flex:1;height:4px;border-radius:100px;background:${i<=stepIdx?'var(--mint)':'rgba(255,255,255,0.1)'};transition:background 0.3s;"></div>`).join('')}
+        </div>
+        <div style="text-align:center;margin-bottom:20px;">
+          <div style="font-size:64px;margin-bottom:16px;">${step.icon}</div>
+          <div style="font-size:22px;font-weight:900;margin-bottom:14px;">${step.title}</div>
+          <p style="font-size:15px;color:rgba(255,255,255,0.75);line-height:1.75;">${step.text}</p>
+        </div>
+        ${isLast?`
+        <div style="background:rgba(255,184,0,0.08);border:1px solid rgba(255,184,0,0.25);border-radius:16px;padding:20px;margin-top:24px;">
+          <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:12px;">🧠 Pekiştirme Sorusu</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:14px;">${content.quiz.q}</div>
+          <div style="display:flex;flex-direction:column;gap:8px;" id="quizOpts">
+            ${content.quiz.opts.map((o,i)=>`<button onclick="lessonAnswerQ(${i},${content.quiz.ans},'${content.quiz.exp.replace(/'/g,'&#39;')}')" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;cursor:pointer;font-size:14px;font-weight:500;text-align:left;color:#fff;transition:all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.12)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">${o}</button>`).join('')}
+          </div>
+          <div id="lessonFb" style="display:none;margin-top:12px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.6;"></div>
+        </div>`:''} 
+        <div style="display:flex;gap:12px;margin-top:24px;">
+          ${stepIdx>0?`<button onclick="lessonPrev()" style="flex:1;padding:13px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);color:#fff;border-radius:100px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:15px;">← Önceki</button>`:''}
+          ${!isLast?`<button onclick="lessonNext()" style="flex:2;padding:13px;border:none;background:linear-gradient(135deg,var(--mint),#00B894);color:var(--dark);border-radius:100px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;">Devam Et →</button>`:`<button onclick="lessonFinish('${t}')" id="lessonFinBtn" style="flex:2;padding:13px;border:none;background:linear-gradient(135deg,var(--gold),#E6A200);color:var(--dark);border-radius:100px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;opacity:0.4;pointer-events:none;" disabled>🎓 Dersi Tamamla</button>`}
+        </div>
+      </div>
+    </div>`;
+  }
+  window.lessonNext=function(){if(stepIdx<content.steps.length-1){stepIdx++;renderStep();}};
+  window.lessonPrev=function(){if(stepIdx>0){stepIdx--;renderStep();}};
+  window.lessonAnswerQ=function(i,ans,exp){
+    document.querySelectorAll('#quizOpts button').forEach((b,idx)=>{
+      b.style.pointerEvents='none';
+      if(idx===ans)b.style.background='rgba(0,212,170,0.25)',b.style.borderColor='rgba(0,212,170,0.5)',b.style.color='var(--mint)';
+      else if(idx===i&&i!==ans)b.style.background='rgba(255,107,107,0.2)',b.style.borderColor='rgba(255,107,107,0.4)',b.style.color='var(--coral)';
+    });
+    const fb=document.getElementById('lessonFb');
+    fb.style.display='block';
+    fb.style.background=i===ans?'rgba(0,212,170,0.1)':'rgba(255,107,107,0.1)';
+    fb.style.border=i===ans?'1px solid rgba(0,212,170,0.2)':'1px solid rgba(255,107,107,0.2)';
+    fb.textContent=(i===ans?'✅ Doğru! ':'❌ Yanlış! ')+exp;
+    const finBtn=document.getElementById('lessonFinBtn');
+    if(finBtn){finBtn.style.opacity='1';finBtn.style.pointerEvents='auto';finBtn.disabled=false;}
+  };
+  window.lessonFinish=function(title){
+    const lesson=lessonData[currentLevel].find(l=>l.title===title);
+    const earnedXp=lesson?lesson.xp:50;
+    xp+=earnedXp;
+    if(lesson)lesson.progress=100;
+    updatePortfolioUI();renderLessons();
+    overlay.remove();
+    showNotif('🎓 Ders tamamlandı!',title+' — +'+earnedXp+' XP kazandın!');
+  };
+  renderStep();
+  document.body.appendChild(overlay);
+}
+
+// ── HİSSELER ──
+function renderStocks(){
+  document.getElementById('stockList').innerHTML=stocks[currentLevel].map(s=>{
+    const p=s.change>=0;
+    return`<div class="stock-row" onclick="openBuy('${s.id}')">
+      <div class="stock-icon" style="background:rgba(255,255,255,0.07)">${s.icon}</div>
+      <div class="stock-info"><div class="stock-name">${s.name}</div><div class="stock-ticker">${s.ticker}</div></div>
+      <div class="stock-price-wrap"><div class="stock-price">${fmt(s.price)}</div><div class="stock-change ${p?'pos':'neg'}">${p?'+':''}${s.change}%</div></div>
+      <button class="buy-btn">Al</button>
+    </div>`;
+  }).join('');
+}
+
+// ── GRAFİK ──
+function renderChart(){
+  if(chartInstance)chartInstance.destroy();
+  const labels=Array.from({length:30},(_,i)=>{const d=new Date();d.setDate(d.getDate()-29+i);return d.toLocaleDateString('tr-TR',{month:'short',day:'numeric'});});
+  let v=50000;const data=labels.map(()=>{v+=((Math.random()-0.45)*v*0.012);return Math.round(v);});
+  data[data.length-1]=Math.round(cash+Object.values(holdings).reduce((s,h)=>s+h.shares*h.price,0));
+  const ctx=document.getElementById('portfolioChart').getContext('2d');
+  chartInstance=new Chart(ctx,{type:'line',data:{labels,datasets:[{data,borderColor:'#00D4AA',borderWidth:2,pointRadius:0,fill:true,backgroundColor:c=>{const g=c.chart.ctx.createLinearGradient(0,0,0,180);g.addColorStop(0,'rgba(0,212,170,0.25)');g.addColorStop(1,'rgba(0,212,170,0)');return g;},tension:0.4}]},options:{responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fmt(c.raw)}}},scales:{x:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'rgba(255,255,255,0.35)',maxTicksLimit:6,font:{size:11}}},y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'rgba(255,255,255,0.35)',font:{size:11},callback:v=>Math.round(v/1000)+'K₺'}}}}});
+}
+
+// ── SATIN AL ──
+function openBuy(id){
+  const s=[...stocks.middle,...stocks.high].find(x=>x.id===id);if(!s)return;
+  selectedStock=s;
+  document.getElementById('modalIcon').textContent=s.icon;
+  document.getElementById('modalName').textContent=s.name;
+  document.getElementById('modalTicker').textContent=s.ticker;
+  document.getElementById('modalPrice').textContent=fmt(s.price);
+  const p=s.change>=0;
+  document.getElementById('modalChange').textContent=(p?'+':'')+s.change+'% bugün';
+  document.getElementById('modalChange').className='modal-change '+(p?'pos':'neg');
+  document.getElementById('sharesInput').value=1;updateTotal();
+  document.getElementById('buyModal').classList.add('open');
+}
+function closeModal(){document.getElementById('buyModal').classList.remove('open');}
+function updateTotal(){const n=parseInt(document.getElementById('sharesInput').value)||0;document.getElementById('totalCost').textContent=fmt((selectedStock?.price||0)*n);}
+function confirmBuy(){
+  if(!selectedStock)return;
+  const n=parseInt(document.getElementById('sharesInput').value)||0;
+  const cost=selectedStock.price*n;
+  if(cost>cash){showNotif('❌ Yetersiz bakiye','Sadece '+fmt(cash)+' var');return;}
+  cash-=cost;
+  if(!holdings[selectedStock.id])holdings[selectedStock.id]={shares:0,price:selectedStock.price,name:selectedStock.name,icon:selectedStock.icon};
+  holdings[selectedStock.id].shares+=n;xp+=50;closeModal();
+  updatePortfolioUI();renderHoldings();renderChart();unlockAchievement(1);
+  showNotif('🎉 Satın alma tamam!',n+' adet '+selectedStock.name+' alındı');
+  setTimeout(()=>addBotMsg(`Harika! ${n} adet ${selectedStock.name} hissesini ${fmt(cost)} karşılığında aldın. 📊 Portföyünde artık ${Object.keys(holdings).length} farklı varlık var. Uzun vadeli düşünmeyi unutma!`),600);
+}
+function updatePortfolioUI(){
+  const inv=Object.values(holdings).reduce((s,h)=>s+h.shares*h.price,0);
+  const tot=cash+inv;const chg=tot-50000;
+  document.getElementById('totalBalance').textContent=fmt(tot);
+  document.getElementById('investedVal').textContent=fmt(inv);
+  document.getElementById('cashVal').textContent=fmt(cash);
+  document.getElementById('totalChange').textContent=(chg>=0?'+':'')+fmt(chg)+' (%'+(chg/50000*100).toFixed(2)+')';
+  document.getElementById('totalChange').className='port-change '+(chg>=0?'pos':'neg');
+  document.getElementById('dayChange').textContent=(chg>=0?'+':'')+fmt(chg);
+  document.getElementById('dayChange').className='port-value '+(chg>=0?'pos':'neg');
+  document.getElementById('xpFill').style.width=Math.min(100,(xp/1000)*100)+'%';
+  document.getElementById('xpNum').textContent=xp+' / 1000';
+}
+function renderHoldings(){
+  const list=document.getElementById('holdingsList');
+  const h=Object.values(holdings);
+  if(!h.length){list.innerHTML='<div style="padding:32px;text-align:center;color:rgba(255,255,255,0.35);font-size:14px;">Henüz varlık yok. İlk hisseni satın al! 👆</div>';return;}
+  list.innerHTML=h.map(h=>`<div class="holding-row">
+    <div style="font-size:24px">${h.icon}</div>
+    <div class="holding-info"><div class="holding-name">${h.name}</div><div class="holding-shares">${h.shares} adet</div></div>
+    <div class="holding-val"><div class="holding-price">${fmt(h.shares*h.price)}</div><div class="holding-pnl pos" style="font-size:12px;font-weight:600;">${fmt(h.price)}/adet</div></div>
+  </div>`).join('');
+}
+function renderAchievements(){document.getElementById('achievementGrid').innerHTML=achievements.map(a=>`<div class="badge"><div class="badge-icon ${a.earned?'earned':'locked'}">${a.emoji}</div><div class="badge-label">${a.label}</div></div>`).join('');}
+function unlockAchievement(i){if(achievements[i].earned)return;achievements[i].earned=true;renderAchievements();showNotif('🏆 Başarım açıldı!',achievements[i].emoji+' '+achievements[i].label);}
+
+// ── CHAT ──
+let chatInit=false;
+function initChat(){
+  if(chatInit)return;chatInit=true;
+  document.getElementById('chatMessages').innerHTML='';
+  addBotMsg('Merhaba! 👋 Ben FinBot, senin kişisel finans mentörünüm!\n\nPara, yatırım, risk, tasarruf — aklına takılan her konuda bana sorabilirsin. Öğrenirken XP de kazanırsın! 🚀\n\nBugün ne öğrenmek istersin?');
+  renderChips();
+}
+function renderChips(){document.getElementById('quickChips').innerHTML=chips[currentLevel].map(c=>`<div class="chip" onclick="askChip('${c}')">${c}</div>`).join('');}
+function addBotMsg(text){
+  const msgs=document.getElementById('chatMessages');
+  const t=document.createElement('div');t.className='msg';
+  t.innerHTML=`<div class="msg-avatar bot">🤖</div><div class="msg-bubble"><div class="msg-typing"><span></span><span></span><span></span></div></div>`;
+  msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{t.remove();const el=document.createElement('div');el.className='msg';el.innerHTML=`<div class="msg-avatar bot">🤖</div><div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div>`;msgs.appendChild(el);msgs.scrollTop=msgs.scrollHeight;},900+Math.random()*500);
+}
+function addUserMsg(text){const msgs=document.getElementById('chatMessages');const el=document.createElement('div');el.className='msg user';el.innerHTML=`<div class="msg-bubble">${text}</div><div class="msg-avatar user-av">🧑</div>`;msgs.appendChild(el);msgs.scrollTop=msgs.scrollHeight;}
+function askChip(t){addUserMsg(t);handleAI(t);}
+function sendChat(){const inp=document.getElementById('chatInput');const t=inp.value.trim();if(!t)return;inp.value='';addUserMsg(t);handleAI(t);}
+const fallbacks={
+  'hisse':'Hisse senedi, bir şirketin küçük bir parçasının sahipliği demektir! 🏢 Apple hissesi alırsan, Apple\'ın küçük bir ortağı olursun. Şirket büyüdükçe hissen de değer kazanır!',
+  'risk':'Yatırımda risk, yatırımının değer kaybedebileceği ihtimaldir. 📉 Yüksek riskli yatırımlar hem çok kazandırır hem çok kaybettirebilir. Çözüm? Çeşitlendirme!',
+  'başla':'İşte başlangıç rehberin! 👇\n1. Tanıdığın 1–2 şirket seç\n2. Az miktarda al\n3. Fiyat hareketini izle\n4. Sabırlı ol!\n\nPortföy bölümünden hemen dene! 🚀',
+  'çeşit':'Çeşitlendirme, tüm yumurtaları tek sepete koymamaktır! 🥚🧺 Farklı şirketlere yayarsan, birinin kötü günü seni mahvetmez.',
+  'temettü':'Temettü, şirketin kârından sana ödeme yapmasıdır! 💵 Sadece hisse sahibi olduğun için para alırsın.',
+  'enflasyon':'Enflasyon, paranın satın alma gücünün zamanla azalmasıdır. 📊 Bu yüzden parayı yastık altında değil, akıllıca yatırımda tutmak önemlidir!',
+  'etf':'ETF, bir sepet dolusu hisseye aynı anda yatırım yapmanı sağlar! 📦 S&P 500 ETF alırsan, Amerika\'nın 500 büyük şirketine aynı anda ortak olursun.',
+};
+async function handleAI(text){
+  let quick=null;const l=text.toLowerCase();
+  for(const[k,v]of Object.entries(fallbacks)){if(l.includes(k)){quick=v;break;}}
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:`Sen FinQuest adlı Türkçe finans eğitim platformunda çalışan FinBot yapay zeka mentörüsün. Öğrenci seviyesi: ${currentLevel==='middle'?'Ortaokul (11-14 yaş)':'Lise (14-18 yaş)'}.\n\nKurallar:\n- Finans kavramlarını eğlenceli ve sade Türkçe ile açıkla\n- Emoji kullan, teşvik edici ol\n- Cevapları kısa tut (3-5 cümle)\n- Jargonu mutlaka açıkla\n- Gerçek yatırım tavsiyesi verme\n- Her zaman Türkçe konuş\n\nPortföy durumu: Nakit: ${Math.round(cash).toLocaleString('tr-TR')}₺, Varlıklar: ${JSON.stringify(Object.keys(holdings))}`,messages:[{role:'user',content:text}]})});
+    if(res.ok){const d=await res.json();const r=d.content?.map(b=>b.text||'').join('').trim();if(r){addBotMsg(r);return;}}
+  }catch(e){}
+  addBotMsg(quick||'Güzel soru! Finansı karmaşık gibi görünse de aslında akıllı kararlar vermekle ilgili. Daha spesifik bir şey sormak ister misin? 💡');
+}
+
+// ── FİYAT SİMÜLASYONU ──
+setInterval(()=>{
+  const all=[...stocks.middle,...stocks.high];
+  all.forEach(s=>{s.price=Math.max(1,s.price*(1+(Math.random()-0.5)*0.003));s.price=Math.round(s.price*100)/100;s.change=Math.round((s.change+(Math.random()-0.5)*0.5)*100)/100;});
+  if(document.getElementById('app').style.display==='block'){
+    renderStocks();
+    Object.keys(holdings).forEach(id=>{const s=all.find(x=>x.id===id);if(s)holdings[id].price=s.price;});
+    updatePortfolioUI();renderHoldings();
+  }
+},5000);
+
+// ═══════════════════════════════════════════
+// MİNİ OYUNLAR
+// ═══════════════════════════════════════════
+function openGame(type){
+  const titles={market:'📈 Piyasa Tahmincisi',quiz:'🧠 Finans Bilgi Yarışması',budget:'💰 Bütçe Ustası',race:'🏎️ Yatırım Yarışı'};
+  document.getElementById('gmTitle').textContent=titles[type];
+  document.getElementById('gameModal').classList.add('open');
+  const b=document.getElementById('gmBody');
+  if(type==='market')initMarketGame(b);
+  else if(type==='quiz')initQuizGame(b);
+  else if(type==='budget')initBudgetGame(b);
+  else if(type==='race')initRaceGame(b);
+}
+function closeGame(){document.getElementById('gameModal').classList.remove('open');}
+
+// ─── OYUN 1: PİYASA TAHMİNCİSİ ───
+const mgPool=[
+  {name:'Novalay 🔷',prices:[178,180,179,183,181,185,183,187,185,189],next:192},
+  {name:'VoltRun ⚡',prices:[238,245,240,252,244,256,248,254,260,257],next:250},
+  {name:'Kargova 📦',prices:[172,176,174,180,177,183,179,185,182,188],next:191},
+  {name:'ZoomStep 👟',prices:[76,79,77,82,80,84,81,85,83,87],next:85},
+  {name:'DreamKale 🏰',prices:[88,91,89,94,91,95,93,97,94,98],next:96},
+  {name:'SoftNexus 💻',prices:[408,414,410,420,413,419,422,416,425,421],next:428},
+  {name:'PixelCore 🎮',prices:[855,872,858,890,868,895,880,902,886,912],next:898},
+  {name:'BurgerDünya 🍔',prices:[278,282,279,286,282,288,284,290,286,293],next:296},
+];
+let mg={score:0,wrong:0,round:0,total:10,answered:false,current:null,goesUp:false};
+function initMarketGame(b){
+  mg={score:0,wrong:0,round:0,total:10,answered:false};
+  b.innerHTML=`
+    <div class="mg-scorebar" style="margin-bottom:16px;">
+      <div class="mg-si"><div class="mg-sn" id="mg-c" style="color:var(--mint)">0</div><div class="mg-sl">Doğru</div></div>
+      <div class="mg-si"><div class="mg-sn" id="mg-r" style="color:var(--gold)">1/10</div><div class="mg-sl">Tur</div></div>
+      <div class="mg-si"><div class="mg-sn" id="mg-w" style="color:var(--coral)">0</div><div class="mg-sl">Yanlış</div></div>
+    </div>
+    <div id="mg-res" class="mg-res"></div>
+    <div class="mg-stock-box" id="mg-box"></div>
+    <div class="pred-btns">
+      <button class="pbtn pbtn-up" onclick="mgAnswer(true)">📈 Yükselir</button>
+      <button class="pbtn pbtn-dn" onclick="mgAnswer(false)">📉 Düşer</button>
+    </div>`;
+  mgRound();
+}
+function mgRound(){
+  if(mg.round>=mg.total){mgEnd();return;}
+  const s=[...mgPool].sort(()=>Math.random()-0.5)[0];
+  mg.current=s;mg.goesUp=s.next>s.prices[s.prices.length-1];mg.answered=false;
+  document.getElementById('mg-res').style.display='none';
+  document.getElementById('mg-r').textContent=(mg.round+1)+'/'+mg.total;
+  document.getElementById('mg-c').textContent=mg.score;
+  document.getElementById('mg-w').textContent=mg.wrong;
+  const last=s.prices[s.prices.length-1];
+  const mini=s.prices.slice(-5);const mn=Math.min(...mini),mx=Math.max(...mini),rng=mx-mn||1;
+  const pts=mini.map((v,i)=>((i/(mini.length-1))*220+10)+','+(60-(v-mn)/rng*50)).join(' ');
+  const up=mini[mini.length-1]>mini[0];
+  document.getElementById('mg-box').innerHTML=`
+    <div class="mg-company">${s.name}</div>
+    <div class="mg-info">Son 5 günlük fiyat hareketi</div>
+    <svg viewBox="0 0 240 70" style="width:100%;height:65px;margin-bottom:12px;"><polyline points="${pts}" fill="none" stroke="${up?'var(--mint)':'var(--coral)'}" stroke-width="2.5"/>${mini.map((v,i)=>`<circle cx="${i/(mini.length-1)*220+10}" cy="${60-(v-mn)/rng*50}" r="3.5" fill="${up?'var(--mint)':'var(--coral)'}"/>`).join('')}</svg>
+    <div class="mg-price">${last.toFixed(2)}₺</div>
+    <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:6px;">Yarın ne olur?</div>`;
+}
+function mgAnswer(up){
+  if(mg.answered)return;mg.answered=true;
+  const ok=up===mg.goesUp;
+  if(ok)mg.score++;else mg.wrong++;
+  const r=document.getElementById('mg-res');
+  r.className='mg-res '+(ok?'ok':'no');
+  r.textContent=ok?'✅ Doğru! Harika tahmin!':'❌ Yanlış! Cevap: '+(mg.goesUp?'Yükseldi 📈':'Düştü 📉');
+  r.style.display='block';mg.round++;
+  setTimeout(mgRound,1300);
+}
+function mgEnd(){
+  const gained=mg.score*5;xp+=gained;updatePortfolioUI();
+  document.getElementById('gmBody').innerHTML=`<div class="result-screen">
+    <div class="result-big">${mg.score>=8?'🏆':mg.score>=5?'👏':'💪'}</div>
+    <div class="result-score">${mg.score}/${mg.total} Doğru!</div>
+    <div class="result-msg">${mg.score>=8?'Muhteşem! Gerçek bir piyasa analisti gibisin!':mg.score>=5?'Fena değil! Biraz daha pratikle uzmanlaşırsın.':'Dene dene öğrenir! Piyasalar her zaman tahmin edilemez.'}</div>
+    <div class="result-xp">+${gained} XP kazandın!</div>
+    <div class="result-btns"><button class="btn-primary" onclick="openGame('market')">Tekrar Oyna</button><button class="btn-secondary" onclick="closeGame()">Çıkış</button></div>
+  </div>`;
+  showNotif('🎮 Oyun bitti!',mg.score+'/10 doğru — +'+gained+' XP!');
+}
+
+// ─── OYUN 2: BİLGİ YARIŞMASI ───
+const qPool={
+  middle:[
+    {q:'Bir şirketin hissesini satın aldığında ne olur?',opts:['Şirkete borç verirsin','Şirketin küçük bir ortağı olursun','Şirkete çalışmaya başlarsın','Para kiraya verirsin'],ans:1,exp:'Hisse satın aldığında o şirketin küçük bir sahibi olursun! Şirket kâr ettiğinde sen de kazanırsın.'},
+    {q:'Enflasyon ne anlama gelir?',opts:['Paranın değerinin artması','Bankaların büyümesi','Fiyatların genel olarak yükselmesi','Hisse fiyatlarının düşmesi'],ans:2,exp:'Enflasyon, genel fiyat seviyesinin artmasıdır. Bugün 10₺ ye aldığın şey yarın 11₺ olabilir!'},
+    {q:'Bütçe ne işe yarar?',opts:['Para harcamayı durdurmak','Gelir ve giderleri planlamak','Vergi ödemek','Hisse almak'],ans:1,exp:'Bütçe, ne kadar kazandığını ve ne kadar harcadığını takip etmeni sağlar. Para kontrolünün anahtarı!'},
+    {q:'Faiz nedir?',opts:['Banka ücreti','Hisse kârı','Borç para için ödenen ekstra tutar','Vergi türü'],ans:2,exp:'Faiz, borç aldığın para için ödediğin ekstra bedeldir. Banka sana para "kiraladığı" için ücret alır!'},
+    {q:'Hangi yatırım genellikle en risklidir?',opts:['Devlet tahvili','Altın','Tek bir şirketin hissesi','Banka mevduatı'],ans:2,exp:'Tek bir şirketin hissesine yatırım yapmak en risklidir. O şirket iflas ederse her şeyini kaybedebilirsin!'},
+    {q:'Çeşitlendirme neden yapılır?',opts:['Daha fazla hisse almak için','Riski azaltmak için','Daha fazla kâr etmek için','Vergi kaçırmak için'],ans:1,exp:'Çeşitlendirme, farklı yatırım araçlarına para yayarak riski azaltır. Tüm yumurtaları tek sepete koymazsın!'},
+    {q:'Tasarruf neden önemlidir?',opts:['Önemli değildir','Gelecekteki hedefler için para biriktirmek','Parayı hızlı harcamak','Başkalarına vermek'],ans:1,exp:'Tasarruf, gelecekteki büyük hedeflerin için para biriktirmeni sağlar!'},
+    {q:'Hisse fiyatı ne zaman yükselir?',opts:['Şirkete herkes güvendiğinde','Şirket zarara geçtiğinde','Faizler artınca','Hükümet vergi artırınca'],ans:0,exp:'Bir şirkete talep arttığında, daha fazla kişi hisse almak isteyince fiyat yükselir. Arz-talep dengesi!'},
+    {q:'Uzun vadeli yatırımın avantajı nedir?',opts:['Anında para kazanmak','Bileşik faizden yararlanmak','Daha az risk almak','Vergi ödemekten kaçmak'],ans:1,exp:'Bileşik faiz mucizesi! Kazandıkların üzerine yeniden kazanırsın. Zamanla bu çığ gibi büyür!'},
+    {q:'ATM\'den para çekme neden ücretli olabilir?',opts:['Banka hizmet ücreti','Hükümet vergisi','Hisse fiyatı','Enflasyon'],ans:0,exp:'Bazı ATM\'ler sağladıkları hizmet için işlem ücreti alır. Bu bankacılık sisteminin bir parçası!'},
+  ],
+  high:[
+    {q:'Beta katsayısı ne ölçer?',opts:['Şirket büyüklüğünü','Hissenin piyasaya göre volatilitesini','Temettü oranını','P/E oranını'],ans:1,exp:'Beta > 1 ise hisse piyasadan daha volatildir (riskli), Beta < 1 ise daha istikrarlıdır.'},
+    {q:'P/E oranı neyi gösterir?',opts:['Şirketin borçluluğunu','Yatırımcıların 1₺ kazanç için ödediği tutarı','Temettü verimini','Hisse sayısını'],ans:1,exp:'P/E oranı, piyasanın şirketin 1₺ kazancı için kaç ₺ ödemeye razı olduğunu gösterir.'},
+    {q:'Tahvil fiyatı ile faiz oranı arasındaki ilişki nedir?',opts:['Doğru orantılı','Bağımsız','Ters orantılı','Aynı hareket eder'],ans:2,exp:'Faiz artarsa eski tahvillerin değeri düşer. Yeni tahviller daha yüksek faiz öder, eskiler cazibesini kaybeder.'},
+    {q:'ETF ile hisse senedinin temel farkı nedir?',opts:['ETF\'ler daha risklidir','ETF tek şirket temsil eder','ETF bir sepet varlığı temsil eder','ETF\'lerde temettü olmaz'],ans:2,exp:'ETF (Borsa Yatırım Fonu) birçok hisseyi bir arada içerir. Tek işlemde çeşitlendirme sağlar!'},
+    {q:'Piyasa kapitalizasyonu nasıl hesaplanır?',opts:['Toplam borç × hisse fiyatı','Hisse sayısı × hisse fiyatı','Yıllık kâr × 10','Toplam varlıklar - borçlar'],ans:1,exp:'Piyasa kapitalizasyonu = Hisse sayısı × Güncel hisse fiyatı. Şirketin piyasadaki toplam değeridir.'},
+    {q:'Deflasyon hangi soruna yol açar?',opts:['Fiyatlar çok yükselir','İnsanlar harcamayı erteler, ekonomi yavaşlar','Para değeri düşer','Borçlanma pahalılaşır'],ans:1,exp:'Deflasyonda fiyatlar düşünce insanlar "daha da düşer" diye bekler, harcama azalır ve ekonomi yavaşlar.'},
+    {q:'Likidite nedir?',opts:['Şirketin kârlılığı','Varlığı hızlıca nakde çevirebilme kolaylığı','Borç ödeme kapasitesi','Hisse fiyatının dalgalanması'],ans:1,exp:'Likidite, bir varlığı değer kaybettirmeden ne kadar hızlı nakde çevirebileceğini gösterir.'},
+    {q:'DCA (Dollar-Cost Averaging) stratejisi nedir?',opts:['En ucuz anda toplu yatırım','Düzenli aralıklarla sabit miktarda yatırım','Düşünce sat yükselince al','Sadece temettü hisselerine yatırım'],ans:1,exp:'DCA ile her ay sabit miktarda yatırım yaparsın. Ortalama maliyet düşer, dalgalanmadan korunursun!'},
+    {q:'Sharpe oranı neyi ölçer?',opts:['Yalnızca getiriyi','Risk başına alınan getiriyi','Piyasa büyüklüğünü','Şirketin kârını'],ans:1,exp:'Sharpe oranı = (Getiri - Risksiz faiz) / Standart sapma. Risk başına ne kadar kazandığını gösterir.'},
+    {q:'Kısa satış (short selling) ne demektir?',opts:['Az miktarda hisse almak','Hisse ödünç alıp satmak, düşünce geri almak','Hisseyi hızlı satmak','Küçük şirket hissesi almak'],ans:1,exp:'Kısa satışta hisseyi ödünç alır, satar; fiyat düşünce geri alır, farkı kâr edersin. Riskli bir strateji!'},
+  ]
+};
+let quiz={qs:[],idx:0,score:0,answered:false};
+function initQuizGame(b){
+  const pool=qPool[currentLevel];
+  quiz.qs=pool.sort(()=>Math.random()-0.5).slice(0,10);
+  quiz.idx=0;quiz.score=0;
+  b.innerHTML='<div id="quiz-prog" class="quiz-prog"></div><div id="quiz-content"></div>';
+  renderQQ();
+}
+function renderQProg(){
+  const p=document.getElementById('quiz-prog');if(!p)return;
+  p.innerHTML=quiz.qs.map((_,i)=>`<div class="qd ${i<quiz.idx?'done':i===quiz.idx?'cur':''}"></div>`).join('');
+}
+function renderQQ(){
+  renderQProg();
+  const c=document.getElementById('quiz-content');if(!c)return;
+  if(quiz.idx>=quiz.qs.length){quizEnd();return;}
+  const q=quiz.qs[quiz.idx];quiz.answered=false;
+  c.innerHTML=`
+    <div class="quiz-q">${quiz.idx+1}. ${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,i)=>`<button class="qopt" onclick="answerQ(${i})">${o}</button>`).join('')}</div>
+    <div class="quiz-fb" id="qfb"></div>
+    <button class="qnext" id="qnxt" onclick="nextQ()">Sonraki Soru →</button>`;
+}
+function answerQ(i){
+  if(quiz.answered)return;quiz.answered=true;
+  const q=quiz.qs[quiz.idx];const ok=i===q.ans;
+  if(ok)quiz.score++;
+  document.querySelectorAll('.qopt').forEach((o,idx)=>{o.classList.add('disabled');if(idx===q.ans)o.classList.add('correct');else if(idx===i&&!ok)o.classList.add('wrong');});
+  const fb=document.getElementById('qfb');
+  fb.className='quiz-fb show '+(ok?'good':'bad');
+  fb.textContent=(ok?'✅ Doğru! ':'❌ Yanlış! ')+q.exp;
+  document.getElementById('qnxt').style.display='block';
+}
+function nextQ(){quiz.idx++;renderQQ();}
+function quizEnd(){
+  const gained=quiz.score*10;xp+=gained;updatePortfolioUI();
+  const em=quiz.score>=9?'🏆':quiz.score>=7?'🎉':quiz.score>=5?'👍':'💪';
+  const msg=quiz.score>=9?'Mükemmel! Finans dehası oluyorsun!':quiz.score>=7?'Harika! Çok şey öğrendin.':quiz.score>=5?'İyi iş! Biraz daha pratikle uzman olursun.':'Pes etme! Her deneme seni daha akıllı yapar.';
+  document.getElementById('quiz-content').innerHTML=`<div class="result-screen">
+    <div class="result-big">${em}</div>
+    <div class="result-score">${quiz.score}/10</div>
+    <div class="result-msg">${msg}</div>
+    <div class="result-xp">+${gained} XP kazandın!</div>
+    <div class="result-btns"><button class="btn-primary" onclick="openGame('quiz')">Tekrar Oyna</button><button class="btn-secondary" onclick="closeGame()">Çıkış</button></div>
+  </div>`;
+  document.getElementById('quiz-prog').innerHTML='';
+  showNotif('🧠 Yarışma bitti!',quiz.score+'/10 doğru — +'+gained+' XP!');
+}
+
+// ─── OYUN 3: BÜTÇE USTASI ───
+const bdScenarios=[
+  {story:'Aylık 3.000₺ harçlığın var. Bu ayın harcamalarını akıllıca dengele!',total:3000,items:[
+    {icon:'🍕',name:'Yemek & Dışarı yemek',cost:600,must:true},
+    {icon:'🎮',name:'Oyun aboneliği',cost:150,must:false},
+    {icon:'📱',name:'Telefon faturası',cost:200,must:true},
+    {icon:'👕',name:'Yeni kıyafet',cost:400,must:false},
+    {icon:'🎬',name:'Sinema & eğlence',cost:200,must:false},
+    {icon:'📚',name:'Ders kitapları',cost:300,must:true},
+    {icon:'🚌',name:'Ulaşım',cost:250,must:true},
+    {icon:'☕',name:'Kafe harcamaları',cost:300,must:false},
+  ]},
+  {story:'10.000₺ ikramiye kazandın! Bir aylık en akıllı planı yap.',total:10000,items:[
+    {icon:'🏦',name:'Tasarruf hesabı',cost:3000,must:false},
+    {icon:'📈',name:'Hisse senedi yatırımı',cost:2000,must:false},
+    {icon:'🎓',name:'Online kurs',cost:500,must:false},
+    {icon:'🏋️',name:'Spor salonu üyeliği',cost:800,must:false},
+    {icon:'🎸',name:'Müzik aleti',cost:1500,must:false},
+    {icon:'💻',name:'Laptop yükseltmesi',cost:2500,must:false},
+    {icon:'🌍',name:'Tatil fonu',cost:1500,must:false},
+    {icon:'🎁',name:'Arkadaşlara hediye',cost:600,must:false},
+  ]},
+];
+let bd={scenario:null,tog:[]};
+function initBudgetGame(b){
+  bd.scenario=bdScenarios[Math.floor(Math.random()*bdScenarios.length)];
+  bd.tog=bd.scenario.items.map(i=>i.must);
+  b.innerHTML=renderBudget();
+}
+function renderBudget(){
+  const s=bd.scenario;
+  const spent=s.items.reduce((sum,it,i)=>sum+(bd.tog[i]?it.cost:0),0);
+  const rem=s.total-spent;
+  const cls=rem>s.total*0.2?'good':rem>0?'warn':'bad';
+  return`<div>
+    <div style="background:rgba(255,255,255,0.04);border:1px solid var(--card-border);border-radius:var(--radius);padding:18px;margin-bottom:16px;">
+      <div class="bd-story">${s.story}</div>
+      <div class="bd-money">${s.total.toLocaleString('tr-TR')}₺ mevcut</div>
+      <div class="bd-items">${s.items.map((it,i)=>`
+        <div class="bd-item">
+          <div class="bd-icon">${it.icon}</div>
+          <div class="bd-info">
+            <div class="bd-name">${it.name} ${it.must?'<span style="font-size:10px;color:var(--coral);margin-left:4px;">zorunlu</span>':''}</div>
+            <div class="bd-cost">${it.cost.toLocaleString('tr-TR')}₺</div>
+          </div>
+          <button class="bd-tog ${bd.tog[i]?'on':'off'}" onclick="bdTog(${i})">${bd.tog[i]?'✓':'+'}</button>
+        </div>`).join('')}
+      </div>
+      <div class="bd-rem"><span style="font-size:13px;color:rgba(255,255,255,0.55);">Kalan bütçe</span><span class="bd-rem-v ${cls}">${rem.toLocaleString('tr-TR')}₺</span></div>
+    </div>
+    <button class="bd-sub" onclick="bdSubmit()">Bütçemi Onayla ✓</button>
+  </div>`;
+}
+function bdTog(i){if(bd.scenario.items[i].must)return;bd.tog[i]=!bd.tog[i];document.getElementById('gmBody').innerHTML=renderBudget();}
+function bdSubmit(){
+  const s=bd.scenario;
+  const spent=s.items.reduce((sum,it,i)=>sum+(bd.tog[i]?it.cost:0),0);
+  const rem=s.total-spent;const ratio=rem/s.total;
+  const em=ratio>=0.3?'🏆':ratio>=0.15?'😊':ratio>=0?'😅':'😬';
+  const lbl=ratio>=0.3?'Süper Tasarrufçu!':ratio>=0.15?'İyi Planlamacı':ratio>=0?'İdare Eder':'Bütçe Aştın!';
+  const msg=ratio>=0.3?`Harika! ${rem.toLocaleString('tr-TR')}₺ biriktirdin. Bu parayı yatırıma yönlendir!`:ratio>=0.15?`İyi iş! ${rem.toLocaleString('tr-TR')}₺ kaldı. Gereksiz harcamaları biraz daha kısabilirdin.`:ratio>=0?`Eyvah! Çok az ${rem.toLocaleString('tr-TR')}₺ kaldı.`:`Bütçeni ${Math.abs(rem).toLocaleString('tr-TR')}₺ aştın! Zorunlu olmayan harcamalara dikkat et.`;
+  const gained=Math.max(10,Math.round(ratio*100));xp+=gained;updatePortfolioUI();
+  document.getElementById('gmBody').innerHTML=`<div class="result-screen">
+    <div class="result-big">${em}</div>
+    <div class="result-score">${lbl}</div>
+    <div class="result-msg">${msg}</div>
+    <div class="result-xp">+${gained} XP kazandın!</div>
+    <div class="result-btns"><button class="btn-primary" onclick="openGame('budget')">Tekrar Dene</button><button class="btn-secondary" onclick="closeGame()">Çıkış</button></div>
+  </div>`;
+  showNotif('💰 Bütçe değerlendi!',lbl+' — +'+gained+' XP!');
+}
+
+// ─── OYUN 4: YATIRIM YARIŞI ───
+const raceInv=[
+  {icon:'📈',name:'Hisse Senedi',type:'Yüksek Risk',min:-25,max:40,color:'var(--mint)'},
+  {icon:'🥇',name:'Altın',type:'Orta Risk',min:-8,max:22,color:'var(--gold)'},
+  {icon:'🏛️',name:'Devlet Tahvili',type:'Düşük Risk',min:4,max:12,color:'#9FA8DA'},
+  {icon:'₿',name:'Kripto',type:'Çok Yüksek Risk',min:-60,max:200,color:'var(--coral)'},
+];
+let race={sel:null,running:false};
+function initRaceGame(b){
+  race={sel:null,running:false};
+  b.innerHTML=`<div>
+    <div style="font-size:14px;color:rgba(255,255,255,0.6);margin-bottom:18px;">Hangi yatırım aracı 1 yılda en çok kazandırır? Birini seç ve sonucu gör!</div>
+    <div class="race-grid">${raceInv.map((r,i)=>`
+      <div class="race-card" id="rc${i}" onclick="raceSel(${i})">
+        <div class="race-icon">${r.icon}</div>
+        <div class="race-name">${r.name}</div>
+        <div class="race-type">${r.type}</div>
+        <div class="race-ret" style="color:${r.color}">?%</div>
+      </div>`).join('')}
+    </div>
+    <div id="race-timer-wrap" style="display:none;"><div class="race-timer" id="race-tm">3</div><div style="text-align:center;color:rgba(255,255,255,0.45);font-size:13px;">Piyasalar simüle ediliyor...</div></div>
+    <div id="race-out" style="display:none;margin-top:14px;"></div>
+    <button class="race-go" id="race-go" onclick="raceGo()" style="display:none;margin-top:14px;">Yarışı Başlat! 🚀</button>
+  </div>`;
+}
+function raceSel(i){
+  if(race.running)return;race.sel=i;
+  document.querySelectorAll('.race-card').forEach((c,idx)=>c.classList.toggle('sel',idx===i));
+  document.getElementById('race-go').style.display='block';
+}
+function raceGo(){
+  if(race.sel===null||race.running)return;race.running=true;
+  document.getElementById('race-go').style.display='none';
+  document.getElementById('race-timer-wrap').style.display='block';
+  let t=3;const tm=document.getElementById('race-tm');
+  const iv=setInterval(()=>{t--;if(t<=0){clearInterval(iv);raceReveal();}else tm.textContent=t;},1000);
+}
+function raceReveal(){
+  const results=raceInv.map(r=>({...r,ret:Math.round(r.min+(Math.random()*(r.max-r.min)))}));
+  results.sort((a,b)=>b.ret-a.ret);
+  document.getElementById('race-timer-wrap').style.display='none';
+  const myName=raceInv[race.sel].name;
+  const mine=results.find(r=>r.name===myName);
+  const rank=results.indexOf(mine)+1;
+  const mn=Math.min(...results.map(r=>r.ret)),mx=Math.max(...results.map(r=>r.ret)),rng=mx-mn||1;
+  const gained=rank===1?80:rank===2?50:rank===3?30:15;xp+=gained;updatePortfolioUI();
+  const out=document.getElementById('race-out');out.style.display='block';
+  out.innerHTML=`<div style="margin-bottom:14px;">${results.map((r,i)=>{
+    const w=Math.round(((r.ret-mn)/rng)*70)+20;
+    return`<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+        <span>${['🥇','🥈','🥉','4️⃣'][i]} ${r.icon} ${r.name}${r.name===myName?' ← Senin seçimin':''}</span>
+        <span style="font-weight:700;color:${r.ret>=0?r.color:'var(--coral)'}">${r.ret>=0?'+':''}${r.ret}%</span>
+      </div>
+      <div style="height:24px;background:rgba(255,255,255,0.05);border-radius:100px;overflow:hidden;">
+        <div style="height:100%;width:${w}%;background:${r.ret>=0?r.color:'var(--coral)'};border-radius:100px;"></div>
+      </div>
+    </div>`;}).join('')}</div>
+  <div style="text-align:center;padding:14px;background:rgba(255,255,255,0.04);border-radius:var(--radius);margin-bottom:14px;">
+    <div style="font-size:28px;margin-bottom:6px;">${rank===1?'🏆':rank===2?'🥈':rank===3?'🥉':'💪'}</div>
+    <div style="font-size:17px;font-weight:800;margin-bottom:4px;">${mine.name}: ${mine.ret>=0?'+':''}${mine.ret}%</div>
+    <div style="font-size:13px;color:rgba(255,255,255,0.5);">${rank===1?'İnanılmaz! En iyi yatırımı seçtin!':rank===2?'Harika seçim! Neredeyse birincisin.':rank===3?'Fena değil, ama daha iyisi vardı.':'Bu sefer şans yüz çevirmedi!'}</div>
+    <div style="font-size:16px;font-weight:700;color:var(--gold);margin-top:8px;">+${gained} XP kazandın!</div>
+  </div>
+  <div style="display:flex;gap:12px;"><button class="race-go" onclick="openGame('race')">Tekrar Oyna</button><button class="btn-secondary" style="flex:1" onclick="closeGame()">Çıkış</button></div>`;
+  showNotif('🏎️ Yarış bitti!','Sıralama: '+rank+'/4 — +'+gained+' XP!');
+}
+
+// ── İNİT ──
+renderLessons();
+renderAchievements();
+document.getElementById('card-middle').classList.add('selected');
+</script>
+</body>
+</html>
